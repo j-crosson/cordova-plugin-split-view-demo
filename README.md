@@ -6,6 +6,10 @@ Showcases Split View plugin features.
 
 The easiest way to run the demo is to download (or clone) the repo and run the project in Demo from Xcode.
 
+## New in 2.4.5
+
+Disabled earlier-versions workarounds in iOS 26/27 that caused a cosmetic bug in iOS 27. Apple has removed the floating sidebars from iOS 27.  The plugin handles this change but be aware of things like background images if you wish to support iOS 26 too. 
+
 ## New in 2.4.4
 
 * Updated embedded demo for Cordova iOS 8.x and later scene-based life cycle. 

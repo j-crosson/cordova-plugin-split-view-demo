@@ -109,6 +109,7 @@ class SpViewControllerChild: CDVViewControllerI, UIScrollViewDelegate {
         }
     }
 
+    //On older versions of iOS
     //needed for correct scrolledge on rotation
     //there are non-rotating cases where we don't want the sizing to happen
     //but handling those cases is for a future version
@@ -116,12 +117,18 @@ class SpViewControllerChild: CDVViewControllerI, UIScrollViewDelegate {
     //12/2/22 -- removing animation improved non-rotating cases
     override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
         super.viewWillTransition(to: size, with: coordinator)
+        if #available(iOS 26.0, *) {
+            return
+        }
         let navCtl = self.navigationController
         coordinator.animate(alongsideTransition: nil, completion: { _ in  navCtl?.navigationBar.sizeToFit() })
        }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        if #available(iOS 26.0, *) {
+            return
+        }
         let navCtl = self.navigationController
         navCtl?.navigationBar.sizeToFit()
     }
@@ -134,10 +141,13 @@ class SpViewControllerChild: CDVViewControllerI, UIScrollViewDelegate {
         if preventHorizScroll {
             scrollView.contentOffset.x = -scrollView.adjustedContentInset.left
         }
+        if #available(iOS 26.0, *) {
+            return
+        }
         if scrollView.contentOffset.y <= 0 {
-            if !( scrollView.isDragging || scrollView.isDecelerating) {
-                    self.navigationController?.navigationBar.sizeToFit()
-            }
+                        if !( scrollView.isDragging || scrollView.isDecelerating) {
+                                  self.navigationController?.navigationBar.sizeToFit()
+                         }
         }
     }
 
