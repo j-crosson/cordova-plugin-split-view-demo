@@ -20,6 +20,8 @@ class SpViewControllerCompact: SpViewControllerChild {
     }
     private var scrollEdge  = ScrollEdgeState.unset
 
+    var topEdgeEffectHidden = false
+
     override  func setProperties (props: String) {
         guard let parentTabBar = tabBarController as? TabBarController2  else {
             return
@@ -33,7 +35,24 @@ class SpViewControllerCompact: SpViewControllerChild {
     }
 
     override  func initNavBar() {
-        navigationItem.largeTitleDisplayMode = .always //navBar decides
+        navigationItem.largeTitleDisplayMode = .always // navBar decides
+    }
+
+    override func setCDCViewProps () {
+        let wkWebView = webViewEngine.engineWebView as? WKWebView
+        if let scrollVw = wkWebView?.scrollView {
+            scrollViewPrefs(scrollVw: scrollVw)
+        }
+
+         let viewbackgroundColor = childProperties.backgroundColor != nil ?  childProperties.backgroundColor :  initialBackgroundColor
+         view.isOpaque = false
+
+         if childProperties.viewProps.useLaunchScreenAsBackground != true && showInitialSplashScreen == true {
+         launchView.backgroundColor = viewbackgroundColor
+         view.addSubview(launchView)
+         }
+         view.backgroundColor = viewbackgroundColor
+
     }
 
     override func viewDidLoad() {
@@ -41,88 +60,10 @@ class SpViewControllerCompact: SpViewControllerChild {
         let wkWebView = webViewEngine.engineWebView as? WKWebView
         if let scrollVw = wkWebView?.scrollView {
             scrollVw.contentInsetAdjustmentBehavior =  contentInsetAdjustmentBehavior
-        }
-    }
-
-    // Force large navBar titles to lay out correctly on
-    // large phone rotation. viewWillTransition handles small phone navBars where the view stays compact
-    // on rotation but since viewWillTransition only gets called on transition from, not to, a large
-    // device's regular view (since the compact view has disappeared) we handle the large device case
-    // with viewDidAppear which doesn't happen on small phones.
-
-    // force ScrollEdgeAppearance and NavBar size
-
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        scrollEdge  = ScrollEdgeState.unset
-        // force ScrollEdgeAppearance after switching from regular view
-        let wkWebView = webViewEngine.engineWebView as? WKWebView
-        if let scrollVw = wkWebView?.scrollView {
-            adjustBarScrollEdgeAppearance(scrollVw)
-        }
-        let navC = self.navigationController
-        navC?.navigationBar.sizeToFit()
-    }
-
-    // we force ScrollEdgeAppearance after scroll but a rotation
-    // can push content under the tabBar without generating a scroll event
-    // we handle that case here
-    override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
-        super.viewWillTransition(to: size, with: coordinator)
-        let wkWebView = webViewEngine.engineWebView as? WKWebView
-        coordinator.animate(alongsideTransition: { _ in
-            if let scrollVw = wkWebView?.scrollView {
-                self.adjustBarScrollEdgeAppearance(scrollVw)
+            if #available(iOS 27.0, *) {
+                scrollVw.topEdgeEffect.style = childProperties.navBarProps.topEdgeEffectStyle
+                scrollVw.topEdgeEffect.isHidden = topEdgeEffectHidden
             }
-        }, completion: nil)
-    }
-
-    //    force scrollEdgeAppearance
-    //    Workaround for current behavior of TabBars
-    //
-    //    Also workaround for large-title navBars
-
-    override func scrollViewDidScroll(_ scrollView: UIScrollView) {
-        if preventHorizScroll {
-            scrollView.contentOffset.x = -scrollView.adjustedContentInset.left
-        }
-        if scrollView.contentOffset.y <= 0 {
-            if !( scrollView.isDragging || scrollView.isDecelerating) {
-                self.navigationController?.navigationBar.sizeToFit()
-            }
-        }
-        adjustBarScrollEdgeAppearance(scrollView)
-    }
-
-    func adjustBarScrollEdgeAppearance(_ scrollView: UIScrollView) {
-        if #available(iOS 15.0, *) {
-            // the "never" case requires forcing edge behavior.  Otherwise, things work as expected
-            // and require no intervention
-            if scrollView.contentInsetAdjustmentBehavior !=  UIScrollView.ContentInsetAdjustmentBehavior.never {
-                return
-            }
-
-            let edgeState = (scrollView.contentOffset.y + scrollView.frame.size.height) >= scrollView.contentSize.height ? ScrollEdgeState.isEdge : ScrollEdgeState.notEdge
-
-            if scrollEdge == edgeState {
-                return
-            }
-            scrollEdge = edgeState
-
-            if let parentTabBar = tabBarController as? TabBarController2 {
-                if parentTabBar.lockBackground {
-                    return
-                }
-            }
-
-            let appearance = UITabBarAppearance()
-            if scrollEdge == ScrollEdgeState.isEdge {
-                appearance.configureWithTransparentBackground()
-            } else {
-                appearance.configureWithDefaultBackground()
-            }
-            tabBarController?.tabBar.standardAppearance = appearance
-            tabBarController?.tabBar.scrollEdgeAppearance = appearance
         }
     }
 }
@@ -140,28 +81,34 @@ class SpViewControllerCompact: SpViewControllerChild {
                                                       "recents": .recents,
                                                       "search": .search,
                                                       "topRated": .topRated]
-    
+
 class TabBarController2: UITabBarController, UITabBarControllerDelegate {
     var viewControllerCompact: SpViewControllerCompact
     var compactProperties = ViewProps()
-    var lockBackground = false
     var shouldSelect = true
 
     // should be combined -- but controller array is needed, so...
     var tabViewControllers: [UINavigationControllerTab] = []
     var navBarTitles: [String] = []
-    private var  currentIndex:Int = 0
-    
+    private var  currentIndex: Int = 0
+
     init(properties: String? ) {
         if let jsonAg = properties {
             if compactProperties.decodeProperties(json: jsonAg) {
             }
         }
 
-        //properties will be handled differently in future versions.
-        //These changes will be part of a major expansion of compact view
+        // properties will be handled differently in future versions.
+        // These changes will be part of a major expansion of compact view
         viewControllerCompact = SpViewControllerCompact(backgroundColor: compactProperties.backgroundColor,
                                                         page: compactProperties.viewProps.compactURL ?? PluginDefaults.compactURL)
+        // We are moving a single SpViewControllerCompact across tabs. So the
+        // intrinsic SpViewControllerChild properties (childProperties)
+        // with an exception or two are unused:
+        // external tab-specific properties are applied.
+        // One exception is creation time properties.
+        viewControllerCompact.childProperties.viewProps.useLaunchScreenAsBackground = compactProperties.viewProps.useLaunchScreenAsBackground
+
         super.init(nibName: nil, bundle: nil)
 
         viewControllerCompact.setScrollProperties(horizBarInvisible: compactProperties.viewProps.horizScrollBarInvisible ?? false,
@@ -177,7 +124,7 @@ class TabBarController2: UITabBarController, UITabBarControllerDelegate {
     }
 
     func setTabViewProperties() {
-        //didselect is not called if tab is selected programmatically
+        // didselect is not called if tab is selected programmatically
         if let newIndex = compactProperties.viewProps.selectedTabIndex {
             if newIndex > -1  &&  newIndex < tabViewControllers.count {
                 selectedIndex = newIndex
@@ -187,14 +134,12 @@ class TabBarController2: UITabBarController, UITabBarControllerDelegate {
         if let tabBarBackground = compactProperties.viewProps.tabBar?.tabBarAppearance?.background {
             setTabBarAppearance(appearance: tabBarBackground)
         }
-        if let back = compactProperties.viewProps.tabBar?.tabBarAppearance?.lockBackground {
-            lockBackground = back
-        }
         shouldSelect =? compactProperties.viewProps.shouldSelectTab
     }
 
     func setTabBarAppearance( appearance: String) {
         if #available(iOS 15.0, *) {
+            if #unavailable(iOS 26.0) {
             if appearance == "transparent" {
                 let appearance = UITabBarAppearance()
                 appearance.configureWithTransparentBackground()
@@ -207,18 +152,19 @@ class TabBarController2: UITabBarController, UITabBarControllerDelegate {
                 tabBar.scrollEdgeAppearance = appearance
                 tabBar.standardAppearance = appearance
             }
-            if appearance == "default" {
-                let appearance = UITabBarAppearance()
-                appearance.configureWithDefaultBackground()
-                tabBar.standardAppearance = appearance
-                appearance.configureWithTransparentBackground()
-                tabBar.scrollEdgeAppearance = appearance
+                if appearance == "default" {
+                    let appearance = UITabBarAppearance()
+                    appearance.configureWithDefaultBackground()
+                    tabBar.standardAppearance = appearance
+                    appearance.configureWithTransparentBackground()
+                    tabBar.scrollEdgeAppearance = appearance
+                }
             }
         }
     }
 
     func selectTab(index: Int) {
-        //didselect is not called if tab is selected programmatically
+        // didselect is not called if tab is selected programmatically
         if index >= 0 && index != selectedIndex &&  index < tabViewControllers.count {
             selectedIndex = index
             moveView( index: index)
@@ -230,7 +176,7 @@ class TabBarController2: UITabBarController, UITabBarControllerDelegate {
     // produced a display artifact (sometimes large titles would display as small for a second or so)
     // There were simple fixes of quesdtionable reliability but we finally settled on this one.
     // If there is a better way, we would like to hear about it...
-    
+
     // Sets individual Tabbar item
     //
     // This is necessary to support the post-iOS 16 approach to moving view controllers
@@ -249,25 +195,38 @@ class TabBarController2: UITabBarController, UITabBarControllerDelegate {
                                                      image: newImage(image: barItems[index].image),
                                                      tag: barItems[index].tag ?? 0)
                 }
-            viewController.navigationBar.prefersLargeTitles = compactProperties.setNavBarAppearance(viewController,
-                                                                                                appearance: barItems[index].navBar?.appearance)
-                navBarTitles.append( barItems[index].navBar?.title ?? "")
+                viewController.navigationBar.prefersLargeTitles = compactProperties.tabNavBarProps[index].prefersLargeTitles
+
+                if #available(iOS 27.0, *) {
+                    viewControllerCompact.navigationItem.navigationBarMinimization.minimizationBehavior =  compactProperties.tabNavBarProps[index].barMinimizationBehavior
+
+                    let wkWebView = viewControllerCompact.webViewEngine.engineWebView as? WKWebView
+                    if let scrollVw = wkWebView?.scrollView {
+                        scrollVw.topEdgeEffect.style = compactProperties.tabNavBarProps[index].topEdgeEffectStyle
+                        scrollVw.topEdgeEffect.isHidden = compactProperties.tabNavBarProps[index].topEdgeEffectHidden
+
+                    }
+
+                }
+
+                compactProperties.tabNavBarProps[index].setNavBarAppearance(viewController)
+                navBarTitles.append( compactProperties.tabNavBarProps[index].title)
             }
         }
     }
-    
+
     func moveView( index: Int) {
         let newV1: [UIViewController] = [ viewControllerCompact]
-        
-        tabViewControllers[currentIndex].setViewControllers([], animated: false)
-        tabViewControllers[index] = UINavigationControllerTab()
-        setTabItem(viewController: tabViewControllers[index] , index: index)
-        tabViewControllers[index].setViewControllers(newV1, animated: false)
-        tabViewControllers[index].navigationBar.topItem?.title = navBarTitles[index]
-        setViewControllers(tabViewControllers,animated: false)
+
+        tabViewControllers[currentIndex].setViewControllers([], animated: false) // current nav ctl to empty
+        tabViewControllers[index] = UINavigationControllerTab() // create new nav controller
+        setTabItem(viewController: tabViewControllers[index], index: index) // tab label etc. for new controller
+        tabViewControllers[index].setViewControllers(newV1, animated: false) // set web view ctl as only ctl in nav ctl
+        tabViewControllers[index].navigationBar.topItem?.title = navBarTitles[index] // set nav ctl title
+        setViewControllers(tabViewControllers, animated: false) // set tab bar ctls
         currentIndex = index
     }
-  
+
     func tabBarController(_ tabBarController: UITabBarController,
                           shouldSelect viewController: UIViewController) -> Bool {
         guard let index = viewControllers?.firstIndex(of: viewController) else {
@@ -279,9 +238,9 @@ class TabBarController2: UITabBarController, UITabBarControllerDelegate {
             return false
         }
 
-        //A user can select a tab before "isReady".  Since there is such a small window for this
-        //on a real device (is noticable on simulator), we just prevent selection until the webview is ready.
-        //A more sophisticated approach would be letting "isReady" make a queued select.
+        // A user can select a tab before "isReady".  Since there is such a small window for this
+        // on a real device (is noticable on simulator), we just prevent selection until the webview is ready.
+        // A more sophisticated approach would be letting "isReady" make a queued select.
         if viewControllerCompact.isReady == false {
             return false
         }
@@ -302,7 +261,7 @@ class TabBarController2: UITabBarController, UITabBarControllerDelegate {
         let wkWebView = viewControllerCompact.webViewEngine.engineWebView as? WKWebView
         if let sview = wkWebView?.scrollView {
             if sview.isDragging || sview.isDecelerating {
-                //stop scroll
+                // stop scroll
                 sview.setContentOffset(sview.contentOffset, animated: false)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
                     self.selectTab(index: index)
@@ -351,8 +310,13 @@ class TabBarController2: UITabBarController, UITabBarControllerDelegate {
                 tabBarController?.tabBar.standardAppearance = appearance
                 tabBarController?.tabBar.scrollEdgeAppearance = appearance1
             }
+            //
+            // A future version will be able to use any tab initally,
+            // not just tab "0"
+            //
 
             if let barItems = compactProperties.viewProps.tabBarItems {
+                compactProperties.tabNavBarProps = []
                 tabViewControllers = barItems.map {
                     let viewController = UINavigationControllerTab()
                     viewController.isNavigationBarHidden = $0.hideNavBar ?? true
@@ -366,10 +330,39 @@ class TabBarController2: UITabBarController, UITabBarControllerDelegate {
                                                                  image: newImage(image: $0.image),
                                                                  tag: $0.tag ?? 0)
                     }
-                    viewController.navigationBar.prefersLargeTitles = compactProperties.setNavBarAppearance(viewController,
-                                                                                                            appearance: $0.navBar?.appearance)
-                    navBarTitles.append( $0.navBar?.title ?? "")
+                    var navProps = NavBarProps()
+                    navProps.setTabNavBarProperties(item: $0)
+                    compactProperties.tabNavBarProps.append(navProps)
+                    viewController.navigationBar.prefersLargeTitles = navProps.prefersLargeTitles
+                    navProps.setNavBarAppearance(viewController)
+                    navBarTitles.append(navProps.title)
                     return viewController
+                }
+                if #available(iOS 27.0, *) {
+                    // initial scrollview edge style.
+                    if compactProperties.tabNavBarProps.count > 0 {
+
+                        // childProperties is mostly unused in SpViewControllerCompact,
+                        // so we're temporarily using it
+                        // to hold the initial topEdgeEffectStyle since conditional
+                        // stored properties are not allowed in SpViewControllerCompact (something like this:)
+                        //
+                        // @available(iOS 27.0, *)
+                        // var topEdgeEffectStyle = UIScrollEdgeEffect.Style.automatic
+                        //
+                        // when 27 is minimum supported, we can use the above var
+                        // instead in SpViewControllerCompact
+                        // and
+                        // viewControllerCompact.topEdgeEffectStyle =
+                        //    compactProperties.tabNavBarProps[0].topEdgeEffectStyle
+                        // here
+
+                        viewControllerCompact.childProperties.navBarProps.barTopEdgeEffectStyle = compactProperties.tabNavBarProps[0].barTopEdgeEffectStyle
+
+                        viewControllerCompact.topEdgeEffectHidden = compactProperties.tabNavBarProps[0].topEdgeEffectHidden
+                        viewControllerCompact.navigationItem.navigationBarMinimization.minimizationBehavior =  compactProperties.tabNavBarProps[0].barMinimizationBehavior
+
+                    }
                 }
             }
         }

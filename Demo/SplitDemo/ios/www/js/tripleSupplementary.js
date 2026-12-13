@@ -5,8 +5,8 @@ var itemOffset = 0;
 function onDeviceReady()
 {
     navigator.splashscreen.hide();
-    cordova.plugins.SplitView.initChild();
-    cordova.plugins.SplitView.message = recievedMessage;
+    splitview.initChild();
+    splitview.message = recievedMessage;
 }
 
 function recievedMessage(item)
@@ -23,8 +23,8 @@ function selectItem(item)
       else
           document.getElementById(i).setAttribute("class","itemButtonChild");
   }
-  cordova.plugins.SplitView.sendMessage("secondary",(item + itemOffset).toString(),null,null);
-  cordova.plugins.SplitView.display("show","secondary");
+  splitview.sendMessage("secondary",(item + itemOffset).toString(),null,null);
+  splitview.display("show","secondary");
 
 }
 

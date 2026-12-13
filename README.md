@@ -5,50 +5,28 @@
 Showcases Split View plugin features.
 
 The easiest way to run the demo is to download (or clone) the repo and run the project in Demo from Xcode.
+## New in 2.4.6
 
-## New in 2.4.5
+ - Breaking Change: 
+Replaced "cordova.plugins.SplitView"  with "splitview".   For example, "cordova.plugins.SplitView.initChild();" becomes "splitview.initChild();".   
 
-Disabled earlier-versions workarounds in iOS 26/27 that caused a cosmetic bug in iOS 27. Apple has removed the floating sidebars from iOS 27.  The plugin handles this change but be aware of things like background images if you wish to support iOS 26 too. 
+* Navigation Bar Minimization behavior options on iOS27+
 
-## New in 2.4.4
+* Navigation Bar styles on iOS27+
 
-* Updated embedded demo for Cordova iOS 8.x and later scene-based life cycle. 
-* Demo of transparent background option for Webviews. For iOS26 and later Liquid Glass effects.   
-* Modified the "Two Column" demo to include a secondary-column background image. In iOS 26 the image covers the entire window, extending beneath the primary column; in iOS 18 (and earlier) the image is limited to the secondary column.  If the image were limited by safe-area constraints, it would behave similarly in both versions of iOS.   
+* Hide Navigation Bar effects on iOS27+
 
-## New in 2.4.3
+- Navigation Bar properties have been moved into "NavBarProperties".  
+The old properties still work but are deprecated and will eventually go away.
 
-* Memory leak fix
-* A change in a split view behavior that makes the demo perform more consistantly in both iOS 26 and earlier releases. 
-* Uses latest versions of Cordova and Xcode 
+Navigation Bar behavior has changed yet again in iOS27 and is different on Duo.  This demo includes  changes necessary to support Duo and get consistant behavior across platforms.  These changes are backwards compatible for all supported iOS versions.
 
-## New in 2.4
-* New inset options
-* Hide-Navigation-Bar option
-* New TabBar options
+Inset handling and  Navigation Bar properties  have been updated to handle Duo and  iOS27+ devices. 
 
-## New in 2.3
-* Collection View List (replaces classic-view TableView option)
-
-![ ](https://raw.githubusercontent.com/j-crosson/cordova-plugin-split-view-demo/main/images/collectionViewFull.png)
-
-## New in 2.2
-* Large Navigation Bar Titles in Primary View
-* Navigation Bar for Tab View
-* Tab Bar Appearance options
-* Scrollbar  options
-* iOS 15 Appearance updates
-
-## New in 2.1
-* Navigation Bar buttons and context menus. 
-* Additional Tab-Bar options, updated interface
-
-The Two Column option demos System-Item buttons in the primary view and buttons with context menu in the secondary view. 
-The Tab Bar System-Item option can be demoed by switching out commented-out code in index.js.
 
 ## Demo
 
-The demo shows both new and classic (pre iOS14) view options. 
+The demo shows both new and classic (pre iOS14) view options.  The Classic View should not be use in new code.
 
 In this demo, the split views are presented modally, allowing return to the original Webview.  There is an option to make a split view a root view (except classic split view) but that options eliminates the original webview; not useful for this demo. 
 To run the demo that simulates a root split view in a standalone classic split view, rename “indexRoot.html” to “index.html”. In "index.js", un-comment one of the lines indicated in the “root demo” comment.
@@ -232,11 +210,11 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             useLaunchScreenOnSecondary = "false"
             }
         
-        primaryViewJSON = "{\"useLaunchScreenAsBackground\":" + useLaunchScreenOnPrimary + ", \"barButtonRight\":{\"type\":\"text\",\"title\":\"Tap Me\",\"identifier\": \"rightTap\"},\"navBarAppearance\":{\"prefersLargeTitles\":true}}"
-        
-        secondaryViewJSON = "{\"useLaunchScreenAsBackground\":" + useLaunchScreenOnSecondary + ", \"navBarAppearance\":{\"prefersLargeTitles\":true}}"
-        
-        splitViewJSON = "{\"isEmbedded\":true,\"primaryTitle\":\"Primary\",\"primaryURL\":\"doublePrimaryEmbed.html\",\"topColumnForCollapsingToProposedTopColumn\":\"primary\",\"preferredSplitBehavior\":\"tile\",\"primaryEdge\":\"leading\", \"secondaryTitle\":\"Secondary\",\"secondaryURL\":\"doubleSecondary.html\", \"style\":\"doubleColumn\",\"backgroundColorLight\":[228,228,228,1],\"backgroundColorDark\":[30,30,30,1], \"preferredDisplayMode\":\"oneBesideSecondary\"}"
+        primaryViewJSON = "{\"useLaunchScreenAsBackground\":" + useLaunchScreenOnPrimary + ", \"barButtonRight\":{\"type\":\"text\",\"title\":\"Tap Me\",\"identifier\": \"rightTap\"},\"navBarProperties\": {\"title\":\"Primary\",\"topEdgeEffectStyle\": \"soft\",\"prefersLargeTitles\": true}}"
+                  
+        secondaryViewJSON = "{\"useLaunchScreenAsBackground\":" + useLaunchScreenOnSecondary + ", \"navBarProperties\": {\"title\":\"Secondary\", \"topEdgeEffectStyle\": \"soft\"}}"
+         
+        splitViewJSON = "{\"isEmbedded\":true,\"primaryURL\":\"doublePrimaryEmbed.html\",\"topColumnForCollapsingToProposedTopColumn\":\"primary\",\"preferredSplitBehavior\":\"tile\",\"primaryEdge\":\"leading\", \"secondaryURL\":\"doubleSecondary.html\", \"style\":\"doubleColumn\",\"backgroundColorLight\":[228,228,228,1],\"backgroundColorDark\":[30,30,30,1], \"preferredDisplayMode\":\"oneBesideSecondary\"}"
         
         var viewsProperties =  [String?]()
         viewsProperties.append(splitViewJSON)
@@ -259,4 +237,45 @@ class ViewController: RtViewController {
 
 ```
 
+# Update History
+
+## New in 2.4.5
+
+Disabled earlier-versions workarounds in iOS 26/27 that caused a cosmetic bug in iOS 27. Apple has removed the floating sidebars from iOS 27.  The plugin handles this change but be aware of things like background images if you wish to support iOS 26 too. 
+
+## New in 2.4.4
+
+* Updated embedded demo for Cordova iOS 8.x and later scene-based life cycle. 
+* Demo of transparent background option for Webviews. For iOS26 and later Liquid Glass effects.   
+* Modified the "Two Column" demo to include a secondary-column background image. In iOS 26 the image covers the entire window, extending beneath the primary column; in iOS 18 (and earlier) the image is limited to the secondary column.  If the image were limited by safe-area constraints, it would behave similarly in both versions of iOS.   
+
+## New in 2.4.3
+
+* Memory leak fix
+* A change in a split view behavior that makes the demo perform more consistantly in both iOS 26 and earlier releases. 
+* Uses latest versions of Cordova and Xcode 
+
+## New in 2.4
+* New inset options
+* Hide-Navigation-Bar option
+* New TabBar options
+
+## New in 2.3
+* Collection View List (replaces classic-view TableView option)
+
+![ ](https://raw.githubusercontent.com/j-crosson/cordova-plugin-split-view-demo/main/images/collectionViewFull.png)
+
+## New in 2.2
+* Large Navigation Bar Titles in Primary View
+* Navigation Bar for Tab View
+* Tab Bar Appearance options
+* Scrollbar  options
+* iOS 15 Appearance updates
+
+## New in 2.1
+* Navigation Bar buttons and context menus. 
+* Additional Tab-Bar options, updated interface
+
+The Two Column option demos System-Item buttons in the primary view and buttons with context menu in the secondary view. 
+The Tab Bar System-Item option can be demoed by switching out commented-out code in index.js.
 

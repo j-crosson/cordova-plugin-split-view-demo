@@ -25,7 +25,7 @@ enum SplitViewAction {
     var collectionController: SpCollectionViewController?
     var resultsClosure: ((_ returnString: String, String) -> Void)?
     var resultsString = ""
-    var exitPath = DismissedBy.swipe //buttons will set left or right
+    var exitPath = DismissedBy.swipe // buttons will set left or right
     var viewControllerMaster: SpViewController?
     var rootProperties = ViewProps()
     var usesCompact = false
@@ -53,7 +53,7 @@ enum SplitViewAction {
             }
         }
 
-        splitMask = splitViewMask //default is "all"
+        splitMask = splitViewMask // default is "all"
 
         var primaryViewController: UINavigationController
 
@@ -76,9 +76,9 @@ enum SplitViewAction {
             if let propertiesString = viewProperties[2] {
                 vcd.setProperties(props: propertiesString)
             }
-            vcd.loadViewIfNeeded() //TODO this needs to be conditional -- and will apply to supplementary too. This prevents lazy loading
-            //This is needed when a native control is primary in a horizontally compact environment
-            //otherwise there may not be a webview to recieve and process messages from the primary
+            vcd.loadViewIfNeeded() // TODO this needs to be conditional -- and will apply to supplementary too. This prevents lazy loading
+            // This is needed when a native control is primary in a horizontally compact environment
+            // otherwise there may not be a webview to recieve and process messages from the primary
         }
 
         if let propertiesString = viewProperties[1] {
@@ -88,9 +88,15 @@ enum SplitViewAction {
         if !isDouble {
             viewControllerSupplementary = SpViewControllerSupplementary(backgroundColor: rootProperties.backgroundColor, page: rootProperties.viewProps.supplementaryURL ?? PluginDefaults.supplementaryURL)
 
-            //view-specific properties override root properties
+            // view-specific properties override root properties
             supplementaryViewController = UINavigationController(rootViewController: viewControllerSupplementary!)
-            supplementaryViewController?.navigationBar.topItem?.title =? rootProperties.viewProps.supplementaryTitle
+
+            // titles are now a navigation bar property. The following remains
+            // for compatibility and will be removed in the future
+            if let supTitle = rootProperties.viewProps.supplementaryTitle {
+                supplementaryViewController?.navigationBar.topItem?.title = supTitle
+            }
+
             supplementaryViewController?.navigationBar.tintColor = rootProperties.setColor(rootProperties.viewProps.tintColor)
             supplementaryViewController?.navigationBar.barTintColor = rootProperties.setColor(rootProperties.viewProps.barTintColor)
             if  let propertiesString = viewProperties[3] {
@@ -102,7 +108,7 @@ enum SplitViewAction {
 
         setSplitViewProperties()
 
-        //handling listItemSelected, setCollectionProperty here for this release only
+        // handling listItemSelected, setCollectionProperty here for this release only
         //
         let sendMessage: (String, String, SplitViewAction) -> Void = { [unowned self] in
             let childViews: [String: UISplitViewController.Column] = ["primary": .primary, "secondary": .secondary, "supplementary": .supplementary, "compact": .compact]
@@ -120,7 +126,7 @@ enum SplitViewAction {
                 default:
                     return
                 }
-            //action handling will be updated in future versions
+            // action handling will be updated in future versions
             } else if $2 == SplitViewAction.show {
                     if let childView = childViews[$0] {
                         show(childView)
@@ -134,9 +140,9 @@ enum SplitViewAction {
                     setSplitViewProperties()
                 } else if $2 == SplitViewAction.dismiss {
                     dismiss(animated: true, completion: nil)
-                //won't attempt any optimizations: this will be replaced in future versions
+                // won't attempt any optimizations: this will be replaced in future versions
                 } else if $2 == SplitViewAction.listItemSelected ||  $2 == SplitViewAction.fireCollectionEvent {
-                    let actionString = "cordova.plugins.SplitView.onAction('\(ViewEvents.collectionEvent.rawValue)','\($1)');"
+                    let actionString = "splitview.onAction('\(ViewEvents.collectionEvent.rawValue)','\($1)');"
                     switch $0 {
                     case "primary":
                         if viewControllerMaster?.isReady == true {
@@ -176,8 +182,15 @@ enum SplitViewAction {
             viewControllerSupplementary?.webViewMessage = sendMessage
             collectionController?.webViewMessage = sendMessage
 
-            primaryViewController.navigationBar.topItem?.title =? rootProperties.viewProps.primaryTitle
-            secondaryViewController?.navigationBar.topItem?.title =? rootProperties.viewProps.secondaryTitle
+            // titles are now a navigation bar property. The following remains
+            // for compatibility and will be removed in the future
+            if let priTitle = rootProperties.viewProps.primaryTitle {
+                primaryViewController.navigationBar.topItem?.title = priTitle
+            }
+            if let secTitle = rootProperties.viewProps.secondaryTitle {
+                secondaryViewController?.navigationBar.topItem?.title =  secTitle
+            }
+
             primaryViewController.navigationBar.barTintColor = rootProperties.setColor(rootProperties.viewProps.barTintColor)
             secondaryViewController?.navigationBar.barTintColor = rootProperties.setColor(rootProperties.viewProps.barTintColor)
             primaryViewController.navigationBar.tintColor =  rootProperties.setColor(rootProperties.viewProps.tintColor)
@@ -202,7 +215,7 @@ enum SplitViewAction {
     override func viewDidLoad() {
          super.viewDidLoad()
          self.delegate = self
-     }
+    }
 
     func setSplitViewProperties() {
             let behave: [String: UISplitViewController.SplitBehavior] = ["automatic": .automatic,

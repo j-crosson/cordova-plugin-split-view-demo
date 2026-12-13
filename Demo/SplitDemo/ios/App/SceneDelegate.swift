@@ -1,38 +1,35 @@
 /*
- Licensed to the Apache Software Foundation (ASF) under one
- or more contributor license agreements.  See the NOTICE file
- distributed with this work for additional information
- regarding copyright ownership.  The ASF licenses this file
- to you under the Apache License, Version 2.0 (the
- "License"); you may not use this file except in compliance
- with the License.  You may obtain a copy of the License at
+    Licensed to the Apache Software Foundation (ASF) under one
+    or more contributor license agreements.  See the NOTICE file
+    distributed with this work for additional information
+    regarding copyright ownership.  The ASF licenses this file
+    to you under the Apache License, Version 2.0 (the
+    "License"); you may not use this file except in compliance
+    with the License.  You may obtain a copy of the License at
 
- http://www.apache.org/licenses/LICENSE-2.0
+        http://www.apache.org/licenses/LICENSE-2.0
 
- Unless required by applicable law or agreed to in writing,
- software distributed under the License is distributed on an
- "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
- KIND, either express or implied.  See the License for the
- specific language governing permissions and limitations
- under the License.
+    Unless required by applicable law or agreed to in writing,
+    software distributed under the License is distributed on an
+    "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+    KIND, either express or implied.  See the License for the
+    specific language governing permissions and limitations
+    under the License.
 */
-
 
 import Cordova
 
 class SceneDelegate: CDVSceneDelegate {
 }
 
+// To demonstrate "embedding", comment out the preceeding code and replace with the following code.
+// You will also need to modify "ViewController.swift" as instructed in that file.
+//
+// This demo creates a two column split view framing two webviews.  Embedding eliminates the startup
+// time and extra resources consumed by creating an extra web view.
 
-
- // To demonstrate "embedding", comment out the preceeding code and replace with the following code.
- // You will also need to modify "ViewController.swift" as instructed in that file.
- //
- // This demo creates a two column split view framing two webviews.  Embedding eliminates the startup
- // time and extra resources consumed by creating an extra web view.
 
 /*
-
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     
     var window: UIWindow?
@@ -40,13 +37,13 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         let windowsScene = scene as! UIWindowScene
         let window = UIWindow(windowScene: windowsScene)
- 
+        
         var splitViewJSON: String = ""
         var primaryViewJSON: String = ""
         var secondaryViewJSON: String = ""
         var supplementaryViewJSON: String = ""
         var compactViewJSON: String = ""
-
+        
         //RtViewController is the root Split View controller
         //A "launch screen" view is displayed until webview content has been rendered
         //In the non-embedding case, this is still necessary to prevent
@@ -75,13 +72,13 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if windowsScene.traitCollection.horizontalSizeClass == .compact {
             useLaunchScreenOnPrimary = "true"
             useLaunchScreenOnSecondary = "false"
-            }
-        
-        primaryViewJSON = "{\"useLaunchScreenAsBackground\":" + useLaunchScreenOnPrimary + ", \"barButtonRight\":{\"type\":\"text\",\"title\":\"Tap Me\",\"identifier\": \"rightTap\"},\"navBarAppearance\":{\"prefersLargeTitles\":true}}"
-        
-        secondaryViewJSON = "{\"useLaunchScreenAsBackground\":" + useLaunchScreenOnSecondary + ", \"navBarAppearance\":{\"prefersLargeTitles\":true}}"
-        
-        splitViewJSON = "{\"isEmbedded\":true,\"primaryTitle\":\"Primary\",\"primaryURL\":\"doublePrimaryEmbed.html\",\"topColumnForCollapsingToProposedTopColumn\":\"primary\",\"preferredSplitBehavior\":\"tile\",\"primaryEdge\":\"leading\", \"secondaryTitle\":\"Secondary\",\"secondaryURL\":\"doubleSecondary.html\", \"style\":\"doubleColumn\",\"backgroundColorLight\":[228,228,228,1],\"backgroundColorDark\":[30,30,30,1], \"preferredDisplayMode\":\"oneBesideSecondary\"}"
+        }
+                
+        primaryViewJSON = "{\"useLaunchScreenAsBackground\":" + useLaunchScreenOnPrimary + ", \"barButtonRight\":{\"type\":\"text\",\"title\":\"Tap Me\",\"identifier\": \"rightTap\"},\"navBarProperties\": {\"title\":\"Primary\",\"topEdgeEffectStyle\": \"soft\",\"prefersLargeTitles\": true}}"
+                  
+        secondaryViewJSON = "{\"useLaunchScreenAsBackground\":" + useLaunchScreenOnSecondary + ", \"navBarProperties\": {\"title\":\"Secondary\", \"topEdgeEffectStyle\": \"soft\"}}"
+         
+        splitViewJSON = "{\"isEmbedded\":true,\"primaryURL\":\"doublePrimaryEmbed.html\",\"topColumnForCollapsingToProposedTopColumn\":\"primary\",\"preferredSplitBehavior\":\"tile\",\"primaryEdge\":\"leading\", \"secondaryURL\":\"doubleSecondary.html\", \"style\":\"doubleColumn\",\"backgroundColorLight\":[228,228,228,1],\"backgroundColorDark\":[30,30,30,1], \"preferredDisplayMode\":\"oneBesideSecondary\"}"
         
         var viewsProperties =  [String?]()
         viewsProperties.append(splitViewJSON)
@@ -89,12 +86,11 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         viewsProperties.append(secondaryViewJSON)
         viewsProperties.append(supplementaryViewJSON)
         viewsProperties.append(compactViewJSON)
-
+        
         let splitViewController = RtViewController( viewProperties: viewsProperties)
         window.rootViewController = splitViewController
         self.window = window
         window.makeKeyAndVisible()
     }
 }
-
 */

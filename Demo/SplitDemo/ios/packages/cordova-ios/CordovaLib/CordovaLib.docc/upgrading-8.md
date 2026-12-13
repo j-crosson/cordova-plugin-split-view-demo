@@ -8,13 +8,13 @@
 # to you under the Apache License, Version 2.0 (the
 # "License"); you may not use this file except in compliance
 # with the License.  You may obtain a copy of the License at
-# 
-# http://www.apache.org/licenses/LICENSE-2.0
-# 
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
 # Unless required by applicable law or agreed to in writing,
 # software distributed under the License is distributed on an
 # "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-#  KIND, either express or implied.  See the License for the
+# KIND, either express or implied.  See the License for the
 # specific language governing permissions and limitations
 # under the License.
 #
@@ -62,11 +62,14 @@ const xcodeProject = xcode.project(pbxprojPath);
 
 ```js
 // New code
+const EventEmitter = require('node:events');
+const eventEmitter = new EventEmitter();
+
 const projectRoot = context.opts.projectRoot;
 const platformPath = path.join(projectRoot, 'platforms', 'ios');
 
 const cordova_ios = require('cordova-ios');
-const iosProject = new cordova_ios('ios', platformPath);
+const iosProject = new cordova_ios('ios', platformPath, eventEmitter);
 
 const xcodeProject = xcode.project(iosProject.locations.pbxproj);
 ```
@@ -186,6 +189,43 @@ let result: CDVPluginResult? = CDVPluginResult(status: .ok, messageAs: "some val
 result?.setKeepCallbackAs(true)
 self.commandDelegate.send(result, callbackId: callback)
 ```
+
+### Deprecating `CDVPluginResult.associatedObject`
+
+The `associatedObject` property on ``CDVPluginResult`` is now deprecated.
+
+Historically, this was commonly used as a lifetime-retention helper for legacy
+ Objective-C patterns such as constructing a string with
+ `initWithBytesNoCopy:...`, where the created `NSString` could depend on an
+ external `NSData` buffer remaining alive.
+
+In modern plugin code, prefer APIs that do not rely on external buffer
+ lifetimes.
+
+```objc
+// Old code
+NSString* payload = [[NSString alloc] initWithBytesNoCopy:(void*)[data bytes]
+                                                   length:[data length]
+                                                 encoding:NSUTF8StringEncoding
+                                             freeWhenDone:NO];
+CDVPluginResult* result = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK
+                                             messageAsString:payload];
+result.associatedObject = data;
+```
+
+```objc
+// New code
+NSString* payload = [[NSString alloc] initWithData:data
+                                           encoding:NSUTF8StringEncoding];
+CDVPluginResult* result = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK
+                                             messageAsString:payload];
+```
+
+For binary payloads, prefer message constructors that accept `NSData` directly,
+ such as `resultWithStatus:messageAsArrayBuffer:`.
+
+If you must retain auxiliary state, keep it in your plugin instance until after
+ sending the result, rather than attaching it to `CDVPluginResult`.
 
 ## Other Major Changes
 ### Deprecating AppDelegate category extensions

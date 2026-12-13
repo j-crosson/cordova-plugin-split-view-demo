@@ -3,6 +3,7 @@
 //
 //  Created by jerry on 5/16/21.
 //
+// Deprecated. Not to be used in new code
 
 import Foundation
 
@@ -18,7 +19,7 @@ import Foundation
     var secondaryViewController: UINavigationController
     var resultsClosure: ((_ returnString: String, String) -> Void)?
     var resultsString = ""
-    var exitPath = DismissedBy.swipe //buttons will set left or right
+    var exitPath = DismissedBy.swipe // buttons will set left or right
 
     init(iprop: InitialProperties) {
 
@@ -26,7 +27,7 @@ import Foundation
         var viewControllerMasterTable: SpViewControllerTable?
         var primaryViewController: UINavigationController
 
-        //Master View is either a tableview or a webview depending on option
+        // Master View is either a tableview or a webview depending on option
         if iprop.usesTableView {
             viewControllerMasterTable = SpViewControllerTable(itemArray: iprop.tableItems,
                                                               imageArray: iprop.tableImages)
@@ -43,16 +44,16 @@ import Foundation
         secondaryViewController = UINavigationController(rootViewController: viewControllerDetail)
 
         super.init(nibName: nil, bundle: nil)
-        self.preferredDisplayMode = .allVisible
+        self.preferredDisplayMode = .oneBesideSecondary
         if iprop.fullscreen {
             modalPresentationStyle = .fullScreen
         }
-        if iprop.leftButtonTitle != nil { //if there is a title, create button
+        if iprop.leftButtonTitle != nil { // if there is a title, create button
         primaryViewController.navigationBar.topItem?.leftBarButtonItem = UIBarButtonItem(title: iprop.leftButtonTitle,
                                                                                          style: .plain, target: self,
                                                                                          action: #selector(leftButtonTapped))
          }
-        if iprop.rightButtonTitle != nil { //if there is a title, create button
+        if iprop.rightButtonTitle != nil { // if there is a title, create button
         primaryViewController.navigationBar.topItem?.rightBarButtonItem = UIBarButtonItem(title: iprop.rightButtonTitle,
                                                                                           style: .plain, target: self,
                                                                                           action: #selector(rightButtonTapped))

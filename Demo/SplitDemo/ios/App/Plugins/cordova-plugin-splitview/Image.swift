@@ -30,7 +30,7 @@ func newImage(image: ViewProperties.Image?) -> UIImage? {
                                                         "heavy": .heavy,
                                                         "black": .black]
 
-    //only "symbol"  or "file" is valid
+    // only "symbol"  or "file" is valid
     guard (image?.type == "symbol") || (image?.type == "file")  else {
        return nil
     }

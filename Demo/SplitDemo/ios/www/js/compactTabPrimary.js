@@ -4,8 +4,8 @@ document.addEventListener('deviceready', onDeviceReady, false);
 function onDeviceReady()
 {
     navigator.splashscreen.hide();
-    cordova.plugins.SplitView.initChild();
-    cordova.plugins.SplitView.message = recievedMessage;
+    splitview.initChild();
+    splitview.message = recievedMessage;
 }
 
 function selectItem(item)
@@ -22,9 +22,9 @@ function selectItemMsg(item, forwardMsg)
       else
           document.getElementById(i).setAttribute("class","itemButtonChild");
   }
-    cordova.plugins.SplitView.sendMessage("secondary",item.toString(),null,null);
+    splitview.sendMessage("secondary",item.toString(),null,null);
     if(forwardMsg)
-        cordova.plugins.SplitView.sendMessage("compact",item.toString(),null,null);
+        splitview.sendMessage("compact",item.toString(),null,null);
 }
 
 function recievedMessage(item)
@@ -34,5 +34,5 @@ function recievedMessage(item)
 
 function goAway()
 {
-    cordova.plugins.SplitView.viewAction("dismiss");
+    splitview.viewAction("dismiss");
 }

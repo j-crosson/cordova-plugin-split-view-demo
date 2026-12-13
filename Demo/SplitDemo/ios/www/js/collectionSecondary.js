@@ -5,15 +5,14 @@ let newtext = "Zero";
 function onDeviceReady()
 {
     navigator.splashscreen.hide();
-    cordova.plugins.SplitView.initChild();
-    cordova.plugins.SplitView.message = recievedMessage;
-    cordova.plugins.SplitView.action = handleEvents;
+    splitview.initChild();
+    splitview.message = recievedMessage;
+    splitview.action = handleEvents;
 }
 
 function recievedMessage(item)
 {
 }
-
 
 //sections without header start at zero otherwise header is zeroth entry
 function displaySelection(row,section)
@@ -23,10 +22,9 @@ function displaySelection(row,section)
     document.getElementById("centertext").textContent="Section "+ (section+1);
 }
 
-
 function handleEvents(event,data)
 {
-    if (event === cordova.plugins.SplitView.viewEvents.buttonEvent)
+    if (event === splitview.viewEvents.buttonEvent)
     {
         
         let row = 0;
@@ -58,25 +56,25 @@ function handleEvents(event,data)
               break;
               
             case "5":
-                cordova.plugins.SplitView.viewAction("dismiss");
+                splitview.viewAction("dismiss");
                 break;
         }
         
         let msgJSON = '{"id": "selectListItem", "select": { "section": '+ section +' , "row": '+ row +' ,"scrollPosition": "' + scrollPosition + '" }}';
         
         displaySelection(row,section);
-        cordova.plugins.SplitView.viewAction("setCollectionProperty", ["primary"],[msgJSON]);
+        splitview.viewAction("setCollectionProperty", ["primary"],[msgJSON]);
         
         //collection list doesn't generate a selectListItem event when selected programmatically
         //so we need to update compact view too.
-        let msg1JSON = '{"id": "' + cordova.plugins.SplitView.collectionEvents.selectedListItem + '", "select": { "section": '+ section +' , "row": '+ row +' }}';
-        cordova.plugins.SplitView.viewAction("fireCollectionEvent", ["compact"],[msg1JSON]);
+        let msg1JSON = '{"id": "' + splitview.collectionEvents.selectedListItem + '", "select": { "section": '+ section +' , "row": '+ row +' }}';
+        splitview.viewAction("fireCollectionEvent", ["compact"],[msg1JSON]);
 
     }
-    else if (event === cordova.plugins.SplitView.viewEvents.collectionEvent) //listItemSelected
+    else if (event === splitview.viewEvents.collectionEvent) //listItemSelected
     {
         const jsonMsg = JSON.parse(data);
-        if(jsonMsg.id ===  cordova.plugins.SplitView.collectionEvents.selectedListItem)
+        if(jsonMsg.id ===  splitview.collectionEvents.selectedListItem)
             displaySelection( jsonMsg.select.row,jsonMsg.select.section);
     }
 }

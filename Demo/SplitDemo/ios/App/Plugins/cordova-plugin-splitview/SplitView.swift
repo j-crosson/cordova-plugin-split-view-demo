@@ -22,8 +22,8 @@ enum ViewEvents: String {
     case tabBarEvent = "1"
     case collectionEvent = "2"
     case barItemSelected = "3"
-    //previous versions had separate right and left tap events as well as a menu-item-selected event
-    //now each action has a unique ID
+    // previous versions had separate right and left tap events as well as a menu-item-selected event
+    // now each action has a unique ID
 }
 
 enum ScrollBarVisibility: String {
@@ -36,8 +36,8 @@ enum ScrollBarVisibility: String {
 enum CollectionEvents: String {
     case selectedListItem = "0"
 }
-
-@objc public class SplitView: CDVPlugin {
+@objc(SplitView)
+ public class SplitView: CDVPlugin {
     var initialProperties = InitialProperties()
     var splitProperties = ViewProps()
 
@@ -46,12 +46,12 @@ enum CollectionEvents: String {
         var pluginResult = CDVPluginResult(status: CDVCommandStatus.ok, messageAs: "Plugin succeeded")
         var viewsProperties =  [String?]()
         if #available(iOS 14.0, *) {
-            for inx in 0...command.arguments.count-1 {
+            for inx in 0..<command.arguments.count {
                 viewsProperties.append(command.arguments[inx] as? String)
             }
             var viewMask: UIInterfaceOrientationMask = .all
             viewMask = viewController.supportedInterfaceOrientations
-            
+
             let splitViewController = RtViewController( viewProperties: viewsProperties, splitViewMask: viewMask)
             if splitViewController.isRoot {
                 viewController.view.window?.rootViewController? = splitViewController
@@ -96,7 +96,7 @@ enum CollectionEvents: String {
                     childController.doAction(.scrollBar, "", gData[0])
                 }
             } else if gAction == "setCollectionProperty" {
-                //for this release, there is only one CollectionView, the primary view
+                // for this release, there is only one CollectionView, the primary view
                 if let gTarget = command.arguments[1] as? [String], let gData  = command.arguments[2] as? [String] {
                     childController.doAction(.setCollectionProperty, gTarget[0], gData[0])
                 }
@@ -112,7 +112,7 @@ enum CollectionEvents: String {
 
     @objc(selectTab:)
     func selectTab(command: CDVInvokedUrlCommand) {
-        //only applies to compact view controller
+        // only applies to compact view controller
         if let currentView = viewController as? SpViewControllerCompact,
            let tabView = currentView.tabBarController as? TabBarController2,
            let index = command.arguments[0] as? Int {
@@ -166,7 +166,7 @@ enum CollectionEvents: String {
         let testv = viewController as? SpViewController
         testv?.notifyDetail(arg: arg)
 
-        //we may or may not be modal
+        // we may or may not be modal
         let spr = viewController.view.window?.rootViewController?.presentedViewController ?? viewController.view.window?.rootViewController
         if let  splitroot = spr as? RtViewControllerClassic {
         splitroot.showDetailViewController(splitroot.secondaryViewController, sender: splitroot)
@@ -175,8 +175,8 @@ enum CollectionEvents: String {
 
     @objc(show:)
     func show(command: CDVInvokedUrlCommand) {
-        let returnResults: (String, String) -> () = { [unowned self] in
-                commandDelegate.evalJs( "cordova.plugins.SplitView.onClosed('\($0)','\($1)');")
+        let returnResults: (String, String) -> Void = { [unowned self] in
+                commandDelegate.evalJs( "splitview.onClosed('\($0)','\($1)');")
         }
     initialProperties.masterURL =? (command.arguments[0] as? String)
     initialProperties.detailURL =? (command.arguments[1] as? String)
@@ -297,7 +297,7 @@ enum CollectionEvents: String {
         detailViewController.isReady = true
         if detailViewController.queuedItem != "" {
             let theitem = detailViewController.queuedItem
-            commandDelegate.evalJs( "cordova.plugins.SplitView.onSelected(\(theitem ));")
+            commandDelegate.evalJs( "splitview.onSelected(\(theitem ));")
         }
     }
 
@@ -308,9 +308,9 @@ enum CollectionEvents: String {
     }
 
     //
-    //Initilizes splitview
+    // Initilizes splitview
     //
-    //clears all settings
+    // clears all settings
   @objc(initSplit:)
      func initSplit(command: CDVInvokedUrlCommand) {
         initialProperties = InitialProperties()
@@ -324,7 +324,7 @@ enum CollectionEvents: String {
     }
 }
 
-//--------  =? operator --------------
+// --------  =? operator --------------
 precedencegroup ConditionalAssignmentPrecedence {
     associativity: left
     assignment: true

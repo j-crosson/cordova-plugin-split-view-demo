@@ -44,53 +44,53 @@
          // var isDarkMode = window.matchMedia('(prefers-color-scheme:dark)');
         function doViewWeb()
          {
-            cordova.plugins.SplitView.initSplitView();
+            splitview.initSplitView();
             if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
             {
                  // is dark
-                cordova.plugins.SplitView.setPrimaryBackgroundColor(30,30,30);
-                cordova.plugins.SplitView.setSecondaryBackgroundColor(30,30,30);
+                splitview.setPrimaryBackgroundColor(30,30,30);
+                splitview.setSecondaryBackgroundColor(30,30,30);
             }
             else
             {
                 // not dark
-                cordova.plugins.SplitView.setPrimaryBackgroundColor(228,228,228);
-                cordova.plugins.SplitView.setSecondaryBackgroundColor(228,228,228);
+                splitview.setPrimaryBackgroundColor(228,228,228);
+                splitview.setSecondaryBackgroundColor(228,228,228);
             }
-            cordova.plugins.SplitView.preferredPrimaryColumnWidthFraction = 0.5;
-            cordova.plugins.SplitView.primaryTitle = "Primary";
-            cordova.plugins.SplitView.secondaryTitle = "Secondary";
-            cordova.plugins.SplitView.fullscreen = true;
-            cordova.plugins.SplitView.closed = splitViewClosed;
-            cordova.plugins.SplitView.show(null,null,false,null,null);
+            splitview.preferredPrimaryColumnWidthFraction = 0.5;
+            splitview.primaryTitle = "Primary";
+            splitview.secondaryTitle = "Secondary";
+            splitview.fullscreen = true;
+            splitview.closed = splitViewClosed;
+            splitview.show(null,null,false,null,null);
          }
         
         function doViewTable()
         {
-            cordova.plugins.SplitView.initSplitView();
-            cordova.plugins.SplitView.preferredPrimaryColumnWidthFraction = 0.5;
-            cordova.plugins.SplitView.displayModeButtonItem = false;
-            cordova.plugins.SplitView.primaryTitle = "Primary";
-            cordova.plugins.SplitView.secondaryTitle = "Secondary";
-            cordova.plugins.SplitView.closed = splitViewClosed;
-            cordova.plugins.SplitView.useTableView = true;
+            splitview.initSplitView();
+            splitview.preferredPrimaryColumnWidthFraction = 0.5;
+            splitview.displayModeButtonItem = false;
+            splitview.primaryTitle = "Primary";
+            splitview.secondaryTitle = "Secondary";
+            splitview.closed = splitViewClosed;
+            splitview.useTableView = true;
             for(const item of tableItems)
             {
-                cordova.plugins.SplitView.addTableItem(item.itemText,item.itemImage);
+                splitview.addTableItem(item.itemText,item.itemImage);
             }
             if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
             {
                 // is dark
-                cordova.plugins.SplitView.setSecondaryBackgroundColor(30,30,30);
+                splitview.setSecondaryBackgroundColor(30,30,30);
             }
             else
             {
                 // not dark
-                cordova.plugins.SplitView.setSecondaryBackgroundColor(228,228,228);
+                splitview.setSecondaryBackgroundColor(228,228,228);
             }
                    
-            cordova.plugins.SplitView.fullscreen = true;
-            cordova.plugins.SplitView.show(null,null,false,null,null);
+            splitview.fullscreen = true;
+            splitview.show(null,null,false,null,null);
         }
                
         function splitViewClosed( results,status)

@@ -7,14 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		09123B6787754A6C87608806 /* SplitChildViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FCADFB541624EAEBC6DB26F /* SplitChildViews.swift */; };
-		137C21443FA142999AA00B45 /* TabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58A1968136CD40B48DB7A840 /* TabBar.swift */; };
-		1845541C98A2400C98DC0B64 /* SplitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C85593EAB3C424EB4B21A67 /* SplitView.swift */; };
-		1A6230DE2F95813C00D4849E /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A6230DD2F95813C00D4849E /* SceneDelegate.swift */; };
-		1A71EE3F2F15B047008E23D2 /* tv.png in Resources */ = {isa = PBXBuildFile; fileRef = 1A71EE3E2F15B047008E23D2 /* tv.png */; };
-		33102306A3ED401190C26168 /* ViewProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 268766B84B944157968ED663 /* ViewProperties.swift */; };
-		463B6ACFE28B4EC19EAD48EF /* CollectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8539BE86ADBC4E44BD754325 /* CollectionViewController.swift */; };
-		752298FC6C09451EB3D236EA /* SView.m in Sources */ = {isa = PBXBuildFile; fileRef = 30A350261C134CA5BF75B3BA /* SView.m */; };
+		1A05461F30CDCC100006DD1C /* tv.png in Resources */ = {isa = PBXBuildFile; fileRef = 1A05461E30CDCC100006DD1C /* tv.png */; };
+		236B4128C97D4DEB998B8AB4 /* CollectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FDC83DED2CC455CA866D622 /* CollectionViewController.swift */; };
+		2C5501B41DF143F3AC88F528 /* RootViewClassic.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6F25721794F4B4B9FCB288A /* RootViewClassic.swift */; };
+		4A6E570BD6C44597ABB9993B /* SView.m in Sources */ = {isa = PBXBuildFile; fileRef = BA4275F4E9604461A36E74BA /* SView.m */; };
+		4A70437FB6164CA7B5DD1C07 /* ClassicChildView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 076A46B0458842499B07D83D /* ClassicChildView.swift */; };
+		683EBF50FA624FF08FF40D66 /* NavBarProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EBA0DD70B0540919F39EC8D /* NavBarProperties.swift */; };
+		88E196FBA0904492820B788E /* SplitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F2CE4B60A824400BD1B8B6B /* SplitView.swift */; };
 		907F98562C06B87200D2D242 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 907F98552C06B87200D2D242 /* PrivacyInfo.xcprivacy */; };
 		907F98662C06BC1B00D2D242 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 907F98652C06BC1B00D2D242 /* config.xml */; };
 		907F986A2C06BCD300D2D242 /* www in Resources */ = {isa = PBXBuildFile; fileRef = 907F98692C06BCD300D2D242 /* www */; };
@@ -23,13 +22,16 @@
 		90BD9B7C2C06907E000DEBAB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 90BD9B7B2C06907E000DEBAB /* Assets.xcassets */; };
 		90BD9B7F2C06907E000DEBAB /* Base in Resources */ = {isa = PBXBuildFile; fileRef = 90BD9B7E2C06907E000DEBAB /* Base */; };
 		90CBB5282C06968500B805A2 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90CBB5272C06968500B805A2 /* AppDelegate.swift */; };
+		90CBB52A2C06968500B805A2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90CBB5292C06968500B805A2 /* SceneDelegate.swift */; };
 		90CBB52C2C06968500B805A2 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90CBB52B2C06968500B805A2 /* ViewController.swift */; };
 		90D82ABD2CF19AEA001383CF /* CordovaPlugins in Frameworks */ = {isa = PBXBuildFile; productRef = 90D82ABC2CF19AEA001383CF /* CordovaPlugins */; };
-		9F7EEAC1FF9D4018A148126A /* SView.h in Sources */ = {isa = PBXBuildFile; fileRef = 883BE9ED0D674400A3238FDA /* SView.h */; };
-		A6B658D281CD49F78E1958E8 /* LegacyTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8C14172EF4A44FC95D02DE6 /* LegacyTableView.swift */; };
-		A78F0D009CB340DEA00BF7D2 /* RootViewClassic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 001B362511CD44208E9A257E /* RootViewClassic.swift */; };
-		C74A63E297584DC7AFA68769 /* Image.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C2FF294C6F5487FBBE2B36B /* Image.swift */; };
-		CA6FEA621973417A98A82442 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A9D08D459634C738DCB6D8C /* RootView.swift */; };
+		9144AE00EF2548B3A7DA6848 /* ViewProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96C73ED2A04848C1AAD9EA50 /* ViewProperties.swift */; };
+		A1E66FE31B58493096474E55 /* SplitChildViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01C82377C1D6477FB0A38C5A /* SplitChildViews.swift */; };
+		A5A7C33103E14E51BD1EECE4 /* SView.h in Sources */ = {isa = PBXBuildFile; fileRef = 8C1BE4169D2F45058B8F96E0 /* SView.h */; };
+		B2C7EA5E5B514F029EB5F41E /* TabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37B641EB28204120A17ABCCA /* TabBar.swift */; };
+		DA1E41657C164A5BA53490BD /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAAA04A3D425DA489D336 /* RootView.swift */; };
+		E4CE93F2E3DB4148AAA7DBE3 /* LegacyTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AFE5F23F97B457FB3004068 /* LegacyTableView.swift */; };
+		FE70AF263076450ABF8D50FC /* Image.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25EA9F1BDCBB4AD2BAE9AD37 /* Image.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -46,18 +48,17 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		001B362511CD44208E9A257E /* RootViewClassic.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = RootViewClassic.swift; path = "cordova-plugin-splitview/RootViewClassic.swift"; sourceTree = "<group>"; };
-		0A9D08D459634C738DCB6D8C /* RootView.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = RootView.swift; path = "cordova-plugin-splitview/RootView.swift"; sourceTree = "<group>"; };
-		1A6230DD2F95813C00D4849E /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		1A71EE3E2F15B047008E23D2 /* tv.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = tv.png; sourceTree = "<group>"; };
-		268766B84B944157968ED663 /* ViewProperties.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = ViewProperties.swift; path = "cordova-plugin-splitview/ViewProperties.swift"; sourceTree = "<group>"; };
-		30A350261C134CA5BF75B3BA /* SView.m */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = SView.m; path = "cordova-plugin-splitview/SView.m"; sourceTree = "<group>"; };
-		3C85593EAB3C424EB4B21A67 /* SplitView.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = SplitView.swift; path = "cordova-plugin-splitview/SplitView.swift"; sourceTree = "<group>"; };
-		58A1968136CD40B48DB7A840 /* TabBar.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = TabBar.swift; path = "cordova-plugin-splitview/TabBar.swift"; sourceTree = "<group>"; };
-		7FCADFB541624EAEBC6DB26F /* SplitChildViews.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = SplitChildViews.swift; path = "cordova-plugin-splitview/SplitChildViews.swift"; sourceTree = "<group>"; };
-		8539BE86ADBC4E44BD754325 /* CollectionViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = CollectionViewController.swift; path = "cordova-plugin-splitview/CollectionViewController.swift"; sourceTree = "<group>"; };
-		883BE9ED0D674400A3238FDA /* SView.h */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = SView.h; path = "cordova-plugin-splitview/SView.h"; sourceTree = "<group>"; };
-		8C2FF294C6F5487FBBE2B36B /* Image.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = Image.swift; path = "cordova-plugin-splitview/Image.swift"; sourceTree = "<group>"; };
+		01BBAAA04A3D425DA489D336 /* RootView.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = RootView.swift; path = "cordova-plugin-splitview/RootView.swift"; sourceTree = "<group>"; };
+		01C82377C1D6477FB0A38C5A /* SplitChildViews.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = SplitChildViews.swift; path = "cordova-plugin-splitview/SplitChildViews.swift"; sourceTree = "<group>"; };
+		076A46B0458842499B07D83D /* ClassicChildView.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = ClassicChildView.swift; path = "cordova-plugin-splitview/ClassicChildView.swift"; sourceTree = "<group>"; };
+		1A05461E30CDCC100006DD1C /* tv.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = tv.png; sourceTree = "<group>"; };
+		25EA9F1BDCBB4AD2BAE9AD37 /* Image.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = Image.swift; path = "cordova-plugin-splitview/Image.swift"; sourceTree = "<group>"; };
+		2EBA0DD70B0540919F39EC8D /* NavBarProperties.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = NavBarProperties.swift; path = "cordova-plugin-splitview/NavBarProperties.swift"; sourceTree = "<group>"; };
+		37B641EB28204120A17ABCCA /* TabBar.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = TabBar.swift; path = "cordova-plugin-splitview/TabBar.swift"; sourceTree = "<group>"; };
+		3AFE5F23F97B457FB3004068 /* LegacyTableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = LegacyTableView.swift; path = "cordova-plugin-splitview/LegacyTableView.swift"; sourceTree = "<group>"; };
+		3F2CE4B60A824400BD1B8B6B /* SplitView.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = SplitView.swift; path = "cordova-plugin-splitview/SplitView.swift"; sourceTree = "<group>"; };
+		8C1BE4169D2F45058B8F96E0 /* SView.h */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = SView.h; path = "cordova-plugin-splitview/SView.h"; sourceTree = "<group>"; };
+		8FDC83DED2CC455CA866D622 /* CollectionViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = CollectionViewController.swift; path = "cordova-plugin-splitview/CollectionViewController.swift"; sourceTree = "<group>"; };
 		9040B1872C6DD3EB00662C5D /* Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "Bridging-Header.h"; sourceTree = "<group>"; };
 		9040B1882C6DD41B00662C5D /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; name = www; path = ../../www; sourceTree = "<group>"; };
 		907F98552C06B87200D2D242 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -72,6 +73,7 @@
 		90BD9B7E2C06907E000DEBAB /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/CDVLaunchScreen.storyboard; sourceTree = "<group>"; };
 		90BD9B802C06907E000DEBAB /* App-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "App-Info.plist"; sourceTree = "<group>"; };
 		90CBB5272C06968500B805A2 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		90CBB5292C06968500B805A2 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		90CBB52B2C06968500B805A2 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		90EB303B2C6DD83300CEEB2F /* build.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = build.xcconfig; path = cordova/build.xcconfig; sourceTree = SOURCE_ROOT; };
 		90EB303C2C6DD83300CEEB2F /* build-extras.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = "build-extras.xcconfig"; path = "cordova/build-extras.xcconfig"; sourceTree = SOURCE_ROOT; };
@@ -79,8 +81,10 @@
 		90EB30402C6DD87600CEEB2F /* build-release.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = "build-release.xcconfig"; path = "cordova/build-release.xcconfig"; sourceTree = SOURCE_ROOT; };
 		90F7E7002C6EB78900AD84C2 /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		90F7E7012C6EB78900AD84C2 /* MainViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MainViewController.h; sourceTree = "<group>"; };
-		A8C14172EF4A44FC95D02DE6 /* LegacyTableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = LegacyTableView.swift; path = "cordova-plugin-splitview/LegacyTableView.swift"; sourceTree = "<group>"; };
-		FB41C4C9068A465F9945B163 /* SplitBridge.h */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = SplitBridge.h; path = "cordova-plugin-splitview/SplitBridge.h"; sourceTree = "<group>"; };
+		96C73ED2A04848C1AAD9EA50 /* ViewProperties.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = ViewProperties.swift; path = "cordova-plugin-splitview/ViewProperties.swift"; sourceTree = "<group>"; };
+		B6F25721794F4B4B9FCB288A /* RootViewClassic.swift */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = RootViewClassic.swift; path = "cordova-plugin-splitview/RootViewClassic.swift"; sourceTree = "<group>"; };
+		BA4275F4E9604461A36E74BA /* SView.m */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = SView.m; path = "cordova-plugin-splitview/SView.m"; sourceTree = "<group>"; };
+		E22680C440A640CCADCBF34C /* SplitBridge.h */ = {isa = PBXFileReference; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = SplitBridge.h; path = "cordova-plugin-splitview/SplitBridge.h"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,7 +103,7 @@
 		905D2F6D2C6DDEE100117937 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				1A71EE3E2F15B047008E23D2 /* tv.png */,
+				1A05461E30CDCC100006DD1C /* tv.png */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -107,18 +111,20 @@
 		907F98542C06B85800D2D242 /* Plugins */ = {
 			isa = PBXGroup;
 			children = (
-				3C85593EAB3C424EB4B21A67 /* SplitView.swift */,
-				58A1968136CD40B48DB7A840 /* TabBar.swift */,
-				8C2FF294C6F5487FBBE2B36B /* Image.swift */,
-				0A9D08D459634C738DCB6D8C /* RootView.swift */,
-				001B362511CD44208E9A257E /* RootViewClassic.swift */,
-				7FCADFB541624EAEBC6DB26F /* SplitChildViews.swift */,
-				A8C14172EF4A44FC95D02DE6 /* LegacyTableView.swift */,
-				8539BE86ADBC4E44BD754325 /* CollectionViewController.swift */,
-				268766B84B944157968ED663 /* ViewProperties.swift */,
-				883BE9ED0D674400A3238FDA /* SView.h */,
-				30A350261C134CA5BF75B3BA /* SView.m */,
-				FB41C4C9068A465F9945B163 /* SplitBridge.h */,
+				3F2CE4B60A824400BD1B8B6B /* SplitView.swift */,
+				37B641EB28204120A17ABCCA /* TabBar.swift */,
+				25EA9F1BDCBB4AD2BAE9AD37 /* Image.swift */,
+				01BBAAA04A3D425DA489D336 /* RootView.swift */,
+				B6F25721794F4B4B9FCB288A /* RootViewClassic.swift */,
+				01C82377C1D6477FB0A38C5A /* SplitChildViews.swift */,
+				3AFE5F23F97B457FB3004068 /* LegacyTableView.swift */,
+				8FDC83DED2CC455CA866D622 /* CollectionViewController.swift */,
+				96C73ED2A04848C1AAD9EA50 /* ViewProperties.swift */,
+				2EBA0DD70B0540919F39EC8D /* NavBarProperties.swift */,
+				076A46B0458842499B07D83D /* ClassicChildView.swift */,
+				8C1BE4169D2F45058B8F96E0 /* SView.h */,
+				BA4275F4E9604461A36E74BA /* SView.m */,
+				E22680C440A640CCADCBF34C /* SplitBridge.h */,
 			);
 			path = Plugins;
 			sourceTree = "<group>";
@@ -174,8 +180,8 @@
 			isa = PBXGroup;
 			children = (
 				90CBB5272C06968500B805A2 /* AppDelegate.swift */,
+				90CBB5292C06968500B805A2 /* SceneDelegate.swift */,
 				90CBB52B2C06968500B805A2 /* ViewController.swift */,
-				1A6230DD2F95813C00D4849E /* SceneDelegate.swift */,
 				90BD9B7D2C06907E000DEBAB /* CDVLaunchScreen.storyboard */,
 				90BD9B782C06907D000DEBAB /* Main.storyboard */,
 				90BD9B7B2C06907E000DEBAB /* Assets.xcassets */,
@@ -265,7 +271,7 @@
 				90BD9B7C2C06907E000DEBAB /* Assets.xcassets in Resources */,
 				90BD9B7F2C06907E000DEBAB /* Base in Resources */,
 				907F98562C06B87200D2D242 /* PrivacyInfo.xcprivacy in Resources */,
-				1A71EE3F2F15B047008E23D2 /* tv.png in Resources */,
+				1A05461F30CDCC100006DD1C /* tv.png in Resources */,
 				90BD9B7A2C06907D000DEBAB /* Base in Resources */,
 				907F98662C06BC1B00D2D242 /* config.xml in Resources */,
 			);
@@ -279,19 +285,21 @@
 			buildActionMask = 2147483647;
 			files = (
 				90CBB52C2C06968500B805A2 /* ViewController.swift in Sources */,
-				1A6230DE2F95813C00D4849E /* SceneDelegate.swift in Sources */,
 				90CBB5282C06968500B805A2 /* AppDelegate.swift in Sources */,
-				1845541C98A2400C98DC0B64 /* SplitView.swift in Sources */,
-				137C21443FA142999AA00B45 /* TabBar.swift in Sources */,
-				C74A63E297584DC7AFA68769 /* Image.swift in Sources */,
-				CA6FEA621973417A98A82442 /* RootView.swift in Sources */,
-				A78F0D009CB340DEA00BF7D2 /* RootViewClassic.swift in Sources */,
-				09123B6787754A6C87608806 /* SplitChildViews.swift in Sources */,
-				A6B658D281CD49F78E1958E8 /* LegacyTableView.swift in Sources */,
-				463B6ACFE28B4EC19EAD48EF /* CollectionViewController.swift in Sources */,
-				33102306A3ED401190C26168 /* ViewProperties.swift in Sources */,
-				9F7EEAC1FF9D4018A148126A /* SView.h in Sources */,
-				752298FC6C09451EB3D236EA /* SView.m in Sources */,
+				90CBB52A2C06968500B805A2 /* SceneDelegate.swift in Sources */,
+				88E196FBA0904492820B788E /* SplitView.swift in Sources */,
+				B2C7EA5E5B514F029EB5F41E /* TabBar.swift in Sources */,
+				FE70AF263076450ABF8D50FC /* Image.swift in Sources */,
+				DA1E41657C164A5BA53490BD /* RootView.swift in Sources */,
+				2C5501B41DF143F3AC88F528 /* RootViewClassic.swift in Sources */,
+				A1E66FE31B58493096474E55 /* SplitChildViews.swift in Sources */,
+				E4CE93F2E3DB4148AAA7DBE3 /* LegacyTableView.swift in Sources */,
+				236B4128C97D4DEB998B8AB4 /* CollectionViewController.swift in Sources */,
+				9144AE00EF2548B3A7DA6848 /* ViewProperties.swift in Sources */,
+				683EBF50FA624FF08FF40D66 /* NavBarProperties.swift in Sources */,
+				4A70437FB6164CA7B5DD1C07 /* ClassicChildView.swift in Sources */,
+				A5A7C33103E14E51BD1EECE4 /* SView.h in Sources */,
+				4A6E570BD6C44597ABB9993B /* SView.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -377,18 +385,21 @@
 				"INSTALL_PATH[sdk=macosx*]" = "$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)";
 				"INSTALL_PATH[sdk=xrsimulator*]" = "$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)";
 				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				"IPHONEOS_DEPLOYMENT_TARGET[sdk=*27.*]" = 15.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos xros xrsimulator";
 				SUPPORTS_MACCATALYST = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,6,7";
 				VALIDATE_WORKSPACE = NO;
+				XROS_DEPLOYMENT_TARGET = 1.0;
 			};
 			name = Debug;
 		};
@@ -446,16 +457,19 @@
 				"INSTALL_PATH[sdk=macosx*]" = "$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)";
 				"INSTALL_PATH[sdk=xrsimulator*]" = "$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)";
 				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				"IPHONEOS_DEPLOYMENT_TARGET[sdk=*27.*]" = 15.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos xros xrsimulator";
 				SUPPORTS_MACCATALYST = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_COMPILATION_MODE = wholemodule;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,6,7";
 				VALIDATE_PRODUCT = YES;
+				XROS_DEPLOYMENT_TARGET = 1.0;
 			};
 			name = Release;
 		};
@@ -467,16 +481,15 @@
 				CODE_SIGN_ENTITLEMENTS = "$(TARGET_NAME)/Entitlements-$(CONFIGURATION).plist";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1.0.0;
-				DEVELOPMENT_TEAM = "";
+				EXECUTABLE_NAME = App;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "$(TARGET_NAME)/$(TARGET_NAME)-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Demo;
+				INFOPLIST_KEY_CFBundleDisplayName = "$(PRODUCT_NAME)";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = CDVLaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -488,14 +501,12 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = cedtris.Demo;
 				PRODUCT_NAME = Demo;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
 				SUPPORTS_MACCATALYST = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "$(TARGET_NAME)/Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,6,7";
 			};
 			name = Debug;
 		};
@@ -507,15 +518,15 @@
 				CODE_SIGN_ENTITLEMENTS = "$(TARGET_NAME)/Entitlements-$(CONFIGURATION).plist";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1.0.0;
+				EXECUTABLE_NAME = App;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "$(TARGET_NAME)/$(TARGET_NAME)-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Demo;
+				INFOPLIST_KEY_CFBundleDisplayName = "$(PRODUCT_NAME)";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = CDVLaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -527,14 +538,12 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = cedtris.Demo;
 				PRODUCT_NAME = Demo;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
 				SUPPORTS_MACCATALYST = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "$(TARGET_NAME)/Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,6,7";
 			};
 			name = Release;
 		};

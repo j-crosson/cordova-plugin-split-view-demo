@@ -6,9 +6,9 @@ let newtext = "Zero";
 function onDeviceReady()
 {
     navigator.splashscreen.hide();
-    cordova.plugins.SplitView.initChild();
-    cordova.plugins.SplitView.message = recievedMessage;
-    cordova.plugins.SplitView.action = handleEvents;
+    splitview.initChild();
+    splitview.message = recievedMessage;
+    splitview.action = handleEvents;
 }
 
 function recievedMessage(item)
@@ -36,7 +36,7 @@ function recievedMessage(item)
 
 function handleEvents(event,data)
 {
-    if (event === cordova.plugins.SplitView.viewEvents.buttonEvent)
+    if (event === splitview.viewEvents.buttonEvent)
     {
         document.getElementById("centertext").textContent=newtext+data;
     }    

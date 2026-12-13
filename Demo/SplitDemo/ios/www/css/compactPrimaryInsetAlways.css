@@ -1,3 +1,4 @@
+
 :root {
     color-scheme: light dark;
 }
@@ -22,41 +23,65 @@
     }
 }
 
-body{
+body {
     -webkit-touch-callout: none;                /* prevent callout to copy image, etc when tap to hold */
     -webkit-text-size-adjust: none;             /* prevent webkit from resizing text to fit */
     -webkit-user-select: none;                  /* prevent copy paste, to allow, change 'none' to 'text' */
     background: var(--listcolor-scheme-background);
     font-family: system-ui, -apple-system, -apple-system-font, 'Segoe UI', 'Roboto', sans-serif;
-    height:100%;
-    width:100%;
-    margin:0px;
+    height:100vh;
+    width:100vw;
     overflow: hidden;
+    margin:0px;
 }
 
-.titleText {
-    display: none;
+.wrap {
 }
 
-.exitButton {
+.itemButtonChild {
+    display: block;
+    width: 90%;
+    background: var(--color-scheme-background);
+    color: var(--color-scheme-text-color);
+    text-align: center;
+    border: 1px solid rgba(128,128,128,0.5);
+    border-radius: 2em;
     font-weight:bold;
     font: -apple-system-headline;
-    font-size:2em;
-    border-radius: 25px;
-    border: 2px solid var(--color-scheme-backgroundPushed);
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: .1em;
+    padding: 14px 28px;
 }
 
-.centerexit {
+.pushedButtonChild {
+    display: block;
+    width: 90%;
+    background: var(--color-scheme-backgroundPushed);
+    color: var(--color-scheme-text-color);
     text-align: center;
-}
-.centertwo {
-    text-align: center;
+    border: 1px solid rgba(128,128,128,0.5);
+    border-radius: 2em;
     font-weight:bold;
     font: -apple-system-headline;
-    font-size:2em;
+    padding: 14px 28px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: .1em;
 }
 
-.twoText {
-    display: none;
+.itemSelected {
+    display: block;
+    width: 90%;
+    background: var(--color-scheme-backgroundSelected);
+    color: var(--color-scheme-text-selected);
+    text-align: center;
+    border: 1px solid rgba(128,128,128,0.5);
+    border-radius: 2em;
+    font-weight:bold;
+    font: -apple-system-headline;
+    padding: 14px 28px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: .1em;
 }
-

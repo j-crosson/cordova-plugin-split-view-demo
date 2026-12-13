@@ -6,8 +6,8 @@ var itemSelected = false;
 function onDeviceReady()
 {
     navigator.splashscreen.hide();
-    cordova.plugins.SplitView.initChild();
-    cordova.plugins.SplitView.message = recievedMessage;
+    splitview.initChild();
+    splitview.message = recievedMessage;
 }
 
 function recievedMessage(item)

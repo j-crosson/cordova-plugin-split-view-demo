@@ -36,9 +36,9 @@ public let insetAdjustmentBehavior: [String: UIScrollView.ContentInsetAdjustment
 
 class SpViewControllerChild: CDVViewControllerI, UIScrollViewDelegate {
     var initialBackgroundColor: UIColor?
-    var isReady = false //set when webview wants messages
-    var queuedMessage = "" //last message sent before device ready/ init
-    var queuedAction = "" //last action sent before device ready/ init
+    var isReady = false // set when webview wants messages
+    var queuedMessage = "" // last message sent before device ready/ init
+    var queuedAction = "" // last action sent before device ready/ init
     var webViewMessage: ((String, String, SplitViewAction) -> Void)?
     var childProperties = ViewProps()
     var navBarPrefersLargeTitles = false
@@ -51,6 +51,7 @@ class SpViewControllerChild: CDVViewControllerI, UIScrollViewDelegate {
         super.init(nibName: nil, bundle: nil)
         startPage = page
         initialBackgroundColor = backgroundColor
+
     }
 
     required init?(coder: NSCoder) {
@@ -58,7 +59,7 @@ class SpViewControllerChild: CDVViewControllerI, UIScrollViewDelegate {
     }
 
     func initNavBar() {
-        if navBarPrefersLargeTitles {
+       if navBarPrefersLargeTitles {
             navigationController?.navigationBar.prefersLargeTitles = true
             navigationItem.largeTitleDisplayMode = .always
         } else {
@@ -74,21 +75,37 @@ class SpViewControllerChild: CDVViewControllerI, UIScrollViewDelegate {
             launchView = UIView(frame: view.bounds)
             launchView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         }
-      
+
         super.viewDidLoad()
+
+        setCDCViewProps()
+    }
+
+    func setCDCViewProps () {
+
         let viewbackgroundColor = childProperties.backgroundColor != nil ?  childProperties.backgroundColor :  initialBackgroundColor
         view.isOpaque = false
-        
+
         if childProperties.viewProps.useLaunchScreenAsBackground != true && showInitialSplashScreen == true {
             launchView.backgroundColor = viewbackgroundColor
             view.addSubview(launchView)
         }
+
+        if #available(iOS 27.0, *) {
+            navigationItem.navigationBarMinimization.minimizationBehavior = childProperties.navBarProps.barMinimizationBehavior
+        }
+
         let wkWebView = webViewEngine.engineWebView as? WKWebView
         if let scrollVw = wkWebView?.scrollView {
             scrollVw.contentInsetAdjustmentBehavior = contentInsetAdjustmentBehavior
-            //No longer force this. Also set by user-specified Meta Tag (viewport-fit=cover) to ".never"
-            //but won't be set initially which can be an issue, hence the option here
- 
+            // No longer force this. Also set by user-specified Meta Tag (viewport-fit=cover) to ".never"
+            // but won't be set initially which can be an issue, hence the option here
+
+            if #available(iOS 27.0, *) {
+                scrollVw.topEdgeEffect.style = childProperties.navBarProps.topEdgeEffectStyle
+                scrollVw.topEdgeEffect.isHidden = childProperties.navBarProps.topEdgeEffectHidden
+            }
+
             // if webview background transparent, background set for launchview only, view is transparent
             if let opaque = childProperties.viewProps.opaque {
                 if !opaque {
@@ -98,26 +115,26 @@ class SpViewControllerChild: CDVViewControllerI, UIScrollViewDelegate {
                     view.backgroundColor = viewbackgroundColor
                 }
             }
-                      
-            // fixes scrolledge,large titles, etc.
-            scrollVw.delegate = self
-            scrollVw.showsHorizontalScrollIndicator = !horizScrollBarInvisible
-            scrollVw.showsVerticalScrollIndicator = !vertScrollBarInvisible
-            if preventHorizScroll {
-                scrollVw.isDirectionalLockEnabled = true //seems to slightly improve things
-            }
+
+            scrollViewPrefs(scrollVw: scrollVw)
         }
     }
 
-    //On older versions of iOS
-    //needed for correct scrolledge on rotation
-    //there are non-rotating cases where we don't want the sizing to happen
-    //but handling those cases is for a future version
-    //or if we're lucky the need for this workaround will go away
-    //12/2/22 -- removing animation improved non-rotating cases
+    func scrollViewPrefs(scrollVw: UIScrollView) {
+        // fixes scrolledge,large titles, etc.
+        scrollVw.delegate = self
+        scrollVw.showsHorizontalScrollIndicator = !horizScrollBarInvisible
+        scrollVw.showsVerticalScrollIndicator = !vertScrollBarInvisible
+        if preventHorizScroll {
+            scrollVw.isDirectionalLockEnabled = true // seems to slightly improve things
+        }
+    }
+    // On older versions of iOS
+    // needed for correct scrolledge on rotation
+    // (and large titles)
     override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
         super.viewWillTransition(to: size, with: coordinator)
-        if #available(iOS 26.0, *) {
+        if #available(iOS 27.0, *) {
             return
         }
         let navCtl = self.navigationController
@@ -126,27 +143,21 @@ class SpViewControllerChild: CDVViewControllerI, UIScrollViewDelegate {
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        if #available(iOS 26.0, *) {
+        if #available(iOS 27.0, *) {
             return
         }
         let navCtl = self.navigationController
         navCtl?.navigationBar.sizeToFit()
     }
 
-    //
-    //workaround for large-title navBars
-    //
-
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         if preventHorizScroll {
             scrollView.contentOffset.x = -scrollView.adjustedContentInset.left
         }
-        if #available(iOS 26.0, *) {
-            return
-        }
         if scrollView.contentOffset.y <= 0 {
                         if !( scrollView.isDragging || scrollView.isDecelerating) {
-                                  self.navigationController?.navigationBar.sizeToFit()
+                            scrollView.contentOffset.y = -scrollView.adjustedContentInset.top
+                            self.navigationController?.navigationBar.sizeToFit()
                          }
         }
     }
@@ -175,7 +186,7 @@ class SpViewControllerChild: CDVViewControllerI, UIScrollViewDelegate {
 
     func getMsg(msg: String) {
         if isReady {
-            commandDelegate.evalJs("cordova.plugins.SplitView.onMessage('\(msg)');")
+            commandDelegate.evalJs("splitview.onMessage('\(msg)');")
         } else {
             queuedMessage = msg
         }
@@ -208,9 +219,14 @@ class SpViewControllerChild: CDVViewControllerI, UIScrollViewDelegate {
                 contentInsetAdjustmentBehavior =? insetAdjustmentBehavior[contentInset]
             }
             navigationController?.isNavigationBarHidden = childProperties.viewProps.hideNavigationBar ?? false
-            navBarPrefersLargeTitles = childProperties.setNavBarAppearance(navController,
-                                                                           appearance: childProperties.viewProps.navBarAppearance)
+
+            childProperties.navBarProps.setNavBarAppearance(navController)
+
+            navBarPrefersLargeTitles = childProperties.navBarProps.prefersLargeTitles
+
             showInitialSplashScreen =? childProperties.viewProps.showInitialSplashScreen
+
+            navigationController?.navigationBar.topItem?.title =? childProperties.navBarProps.title
         }
     }
 
@@ -243,7 +259,7 @@ class SpViewControllerChild: CDVViewControllerI, UIScrollViewDelegate {
         var barButtonItm: UIBarButtonItem?
         var theMenu: UIMenu?
 
-        primaryAct = UIAction( ) { [unowned self]  _ in
+        primaryAct = UIAction { [unowned self]  _ in
                 eventHandle(ViewEvents.buttonEvent, data: buttonItem.identifier  ?? "")
         }
         if let menuElements = buttonItem.menuElements {
@@ -264,7 +280,7 @@ class SpViewControllerChild: CDVViewControllerI, UIScrollViewDelegate {
                 }))
             }
             theMenu = UIMenu(title: buttonItem.menuTitle ?? "", options: .displayInline, children: menuChildren)
-            //we don't test for all bad behavior, in those cases we default to "menu"
+            // we don't test for all bad behavior, in those cases we default to "menu"
             if buttonItem.menuType == "menuLongPress" {
             } else {
                 primaryAct = nil
@@ -288,7 +304,6 @@ class SpViewControllerChild: CDVViewControllerI, UIScrollViewDelegate {
             barButtonItm = UIBarButtonItem( image: newImage(image: buttonItem.image),
                                             primaryAction: primaryAct,
                                             menu: theMenu)
-
         default:
             return
         }
@@ -308,13 +323,13 @@ class SpViewControllerChild: CDVViewControllerI, UIScrollViewDelegate {
     // will update event handling
     //
     func eventHandle(_ event: ViewEvents, data: String = "" ) {
-        commandDelegate.evalJs( "cordova.plugins.SplitView.onAction('\(event.rawValue)','\(data)');")
+        commandDelegate.evalJs( "splitview.onAction('\(event.rawValue)','\(data)');")
     }
 
     func initChild() {
         isReady = true
         if queuedMessage != "" {
-            commandDelegate.evalJs("cordova.plugins.SplitView.onMessage('\(queuedMessage)');")
+            commandDelegate.evalJs("splitview.onMessage('\(queuedMessage)');")
         }
         if queuedAction != "" {
             commandDelegate.evalJs(queuedAction)
@@ -324,7 +339,7 @@ class SpViewControllerChild: CDVViewControllerI, UIScrollViewDelegate {
 
 @objc class SpViewController: SpViewControllerChild, UISplitViewControllerDelegate {
     var embedded: Bool = false
-    weak var delegate: itemSelectionDelegate?
+    weak var delegate: ItemSelectionDelegate?
 
     init(backgroundColor: UIColor?, page: String, isEmbedded: Bool) {
         super.init(backgroundColor: backgroundColor, page: page)
@@ -341,34 +356,4 @@ class SpViewControllerChild: CDVViewControllerI, UIScrollViewDelegate {
 }
 
 @objc class SpViewControllerSupplementary: SpViewControllerChild {
-
-}
-
-//
-// *** deprecated *** View Controllers for classic view
-//
-
-//
-// detail view controller for both table and webview masters
-//
-
-@objc class SpViewControllerDetail: SpViewControllerChild {
-
-    var queuedItem = "" //last selected item before device ready
-    var detailResults = ""
-}
-
-extension SpViewControllerDetail: itemSelectionDelegate {
-  func itemSelected(_ theitem: String) {
-    let newitem = "'" + theitem + "'"
-    if isReady {
-        commandDelegate.evalJs( "cordova.plugins.SplitView.onSelected(\(newitem));")
-    } else {
-     queuedItem = newitem
-    }
-  }
-}
-
-protocol itemSelectionDelegate: AnyObject {
-  func itemSelected(_ theitem: String)
 }

@@ -96,11 +96,11 @@ class SpCollectionViewController: UICollectionViewController {
                 return
             }
             switch msg {
-            case "selectListItem" :
+            case "selectListItem":
                 // See if section is expanded.  Selecting hidden row will crash
                 var snap = dataSource.snapshot(for: collectionData[section])
                 if let itemID = dataSource.itemIdentifier(for: IndexPath(row: 0, section: section)) {
-                    //expandable section?
+                    // expandable section?
                     let snap1 = snap.snapshot(of: itemID, includingParent: false)
                     let expandable = snap1.items.count > 0
                     if expandable {
@@ -129,7 +129,9 @@ class SpCollectionViewController: UICollectionViewController {
         guard let navController = navigationController else {
             return
         }
-        navBarPrefersLargeTitles = childProperties.setNavBarAppearance(navController, appearance: childProperties.viewProps.navBarAppearance)
+        childProperties.navBarProps.setNavBarAppearance(navController)
+        navBarPrefersLargeTitles = childProperties.navBarProps.prefersLargeTitles
+        navigationController?.navigationBar.topItem?.title =? childProperties.navBarProps.title
 
         if navBarPrefersLargeTitles {
             navigationController?.navigationBar.prefersLargeTitles = true
@@ -175,20 +177,20 @@ class SpCollectionViewController: UICollectionViewController {
          let isCompact = UITraitCollection.current.horizontalSizeClass == .compact
 
          // Configure cells
-         let headerRegistration = UICollectionView.CellRegistration <UICollectionViewListCell, Item> {(cell, indexPath, item) in
+         let headerRegistration = UICollectionView.CellRegistration <UICollectionViewListCell, Item> {(cell, _, item) in
             var content = cell.defaultContentConfiguration()
             content.text = item.title
             cell.contentConfiguration = content
             cell.accessories = [.outlineDisclosure()]
          }
 
-         let cellRegistration = UICollectionView.CellRegistration <PluginListCell, Item> {(cell, indexPath, item) in
+         let cellRegistration = UICollectionView.CellRegistration <PluginListCell, Item> {(cell, _, item) in
              var content = cell.defaultContentConfiguration()
              content.text = item.title
              content.image = item.image
              cell.contentConfiguration = content
-             //our best guess what the split view--which hasn't done layout yet--will be
-             //usually right but if not will change after loading
+             // our best guess what the split view--which hasn't done layout yet--will be
+             // usually right but if not will change after loading
              if isCompact {
                  cell.accessories = [.disclosureIndicator()]
              } else {
@@ -266,7 +268,7 @@ class Section: Hashable {
 class PluginListCell: UICollectionViewListCell {
 
     override func updateConfiguration(using state: UICellConfigurationState) {
-        
+
         var splitHorizSize: UIUserInterfaceSizeClass {
               get {
                   return  collectionCtl?.splitViewController?.traitCollection.horizontalSizeClass ?? .unspecified
@@ -275,9 +277,9 @@ class PluginListCell: UICollectionViewListCell {
 
         if splitHorizSize == .compact {
             accessories = [.disclosureIndicator()]
-        } else if splitHorizSize == .regular{
+        } else if splitHorizSize == .regular {
             accessories = []
         }
-    super.updateConfiguration(using:state)
+    super.updateConfiguration(using: state)
     }
 }

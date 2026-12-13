@@ -1,21 +1,21 @@
 /*
- Licensed to the Apache Software Foundation (ASF) under one
- or more contributor license agreements.  See the NOTICE file
- distributed with this work for additional information
- regarding copyright ownership.  The ASF licenses this file
- to you under the Apache License, Version 2.0 (the
- "License"); you may not use this file except in compliance
- with the License.  You may obtain a copy of the License at
+    Licensed to the Apache Software Foundation (ASF) under one
+    or more contributor license agreements.  See the NOTICE file
+    distributed with this work for additional information
+    regarding copyright ownership.  The ASF licenses this file
+    to you under the Apache License, Version 2.0 (the
+    "License"); you may not use this file except in compliance
+    with the License.  You may obtain a copy of the License at
 
- http://www.apache.org/licenses/LICENSE-2.0
+        http://www.apache.org/licenses/LICENSE-2.0
 
- Unless required by applicable law or agreed to in writing,
- software distributed under the License is distributed on an
- "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
- KIND, either express or implied.  See the License for the
- specific language governing permissions and limitations
- under the License.
- */
+    Unless required by applicable law or agreed to in writing,
+    software distributed under the License is distributed on an
+    "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+    KIND, either express or implied.  See the License for the
+    specific language governing permissions and limitations
+    under the License.
+*/
 
 #import <TargetConditionals.h>
 #import <AVFoundation/AVFoundation.h>
@@ -39,18 +39,22 @@ static UIColor *defaultBackgroundColor(void) {
     id <CDVCommandDelegate> _commandDelegate;
     NSMutableDictionary<NSString *, CDVPlugin *> *_pluginObjects;
     NSMutableDictionary<NSString *, NSString *> *_pluginsMap;
-    CDVCommandQueue* _commandQueue;
+    CDVCommandQueue *_commandQueue;
     UIColor *_backgroundColor;
     UIColor *_splashBackgroundColor;
     UIColor *_statusBarBackgroundColor;
     UIColor *_statusBarWebViewColor;
     UIColor *_statusBarDefaultColor;
-    CDVSettingsDictionary* _settings;
+    BOOL _statusBarHidden;
+    CDVSettingsDictionary *_settings;
+    NSArray<NSLayoutConstraint *> *_topStatusBarConstraints;
+    NSArray<NSLayoutConstraint *> *_leftStatusBarConstraints;
+    NSArray<NSLayoutConstraint *> *_rightStatusBarConstraints;
 }
 
-@property (nonatomic, readwrite, strong) NSMutableArray* startupPluginNames;
+@property (nonatomic, readwrite, strong) NSMutableArray *startupPluginNames;
 @property (nonatomic, readwrite, strong) UIView *launchView;
-@property (nonatomic, readwrite, strong) UIView *statusBar;
+@property (nonatomic, readwrite, strong) UIView *statusBarBackgroundView;
 @property (readwrite, assign) BOOL initialized;
 
 @end
@@ -174,14 +178,14 @@ static UIColor *defaultBackgroundColor(void) {
 {
     _backgroundColor = color ?: defaultBackgroundColor();
 
-    [self.webView setBackgroundColor:self.backgroundColor];
+    self.webView.backgroundColor = self.backgroundColor;
 }
 
 - (void)setSplashBackgroundColor:(UIColor *)color
 {
     _splashBackgroundColor = color ?: self.backgroundColor;
 
-    [self.launchView setBackgroundColor:self.splashBackgroundColor];
+    self.launchView.backgroundColor = self.splashBackgroundColor;
 }
 
 - (UIColor *)statusBarBackgroundColor
@@ -208,14 +212,16 @@ static UIColor *defaultBackgroundColor(void) {
         _statusBarBackgroundColor = color;
     }
 
-    [self.statusBar setBackgroundColor:self.statusBarBackgroundColor];
+    self.statusBarBackgroundView.backgroundColor = self.statusBarBackgroundColor;
+    [self setNeedsStatusBarAppearanceUpdate];
 }
 
 - (void)setStatusBarWebViewColor:(UIColor *)color
 {
     _statusBarWebViewColor = color;
 
-    [self.statusBar setBackgroundColor:self.statusBarBackgroundColor];
+    self.statusBarBackgroundView.backgroundColor = self.statusBarBackgroundColor;
+    [self setNeedsStatusBarAppearanceUpdate];
 }
 
 // Only for testing
@@ -364,8 +370,8 @@ static UIColor *defaultBackgroundColor(void) {
     }
 
     // Instantiate the status bar
-   if (!self.statusBar) {
-        [self createStatusBarView];
+    if (!self.statusBarBackgroundView) {
+        [self createStatusBarBackgroundView];
     }
 
     // /////////////////
@@ -383,13 +389,13 @@ static UIColor *defaultBackgroundColor(void) {
     }
 
     [self loadStartPage];
-    [self.webView setBackgroundColor:self.backgroundColor];
-    [self.view setBackgroundColor:self.splashBackgroundColor];
-    [self.launchView setBackgroundColor:self.splashBackgroundColor];
-    [self.statusBar setBackgroundColor:self.statusBarBackgroundColor];
+
+    self.webView.backgroundColor = self.backgroundColor;
+    self.launchView.backgroundColor = self.splashBackgroundColor;
+    self.statusBarBackgroundView.backgroundColor = self.statusBarBackgroundColor;
 
     if (self.showInitialSplashScreen) {
-        [self.launchView setAlpha:1];
+        self.launchView.alpha = 1;
     }
 }
 
@@ -403,7 +409,7 @@ static UIColor *defaultBackgroundColor(void) {
 {
     [super viewDidAppear:animated];
 
-#if TARGET_OS_MACCATALYST
+#if defined(TARGET_OS_MACCATALYST) && TARGET_OS_MACCATALYST
     BOOL hideTitlebar = [self.settings cordovaBoolSettingForKey:@"HideDesktopTitlebar" defaultValue:NO];
     if (hideTitlebar) {
         UIWindowScene *scene = self.view.window.windowScene;
@@ -421,6 +427,9 @@ static UIColor *defaultBackgroundColor(void) {
 
         if ([self.webView respondsToSelector:@selector(scrollView)]) {
             UIScrollView *scrollView = [self.webView performSelector:@selector(scrollView)];
+            // The web view is already constrained below the Mac Catalyst title bar,
+            // so disable UIKit's automatic safe-area inset adjustment. The status
+            // bar view is hidden for this mode in scrollViewDidChangeAdjustedContentInset:.
             scrollView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
         }
     }
@@ -443,6 +452,30 @@ static UIColor *defaultBackgroundColor(void) {
 
 -(void)viewWillLayoutSubviews
 {
+#if __IPHONE_OS_VERSION_MAX_ALLOWED >= 270100
+    if (@available(iOS 27.1, *)) {
+        if (self.traitCollection.verticalBarEdge == UIVerticalBarEdgeLeading) {
+            [NSLayoutConstraint deactivateConstraints:_topStatusBarConstraints];
+            [NSLayoutConstraint deactivateConstraints:_rightStatusBarConstraints];
+
+            [NSLayoutConstraint activateConstraints:_leftStatusBarConstraints];
+        } else if (self.traitCollection.verticalBarEdge == UIVerticalBarEdgeTrailing) {
+            [NSLayoutConstraint deactivateConstraints:_topStatusBarConstraints];
+            [NSLayoutConstraint deactivateConstraints:_leftStatusBarConstraints];
+
+            [NSLayoutConstraint activateConstraints:_rightStatusBarConstraints];
+        } else {
+            [NSLayoutConstraint deactivateConstraints:_rightStatusBarConstraints];
+            [NSLayoutConstraint deactivateConstraints:_leftStatusBarConstraints];
+            [NSLayoutConstraint activateConstraints:_topStatusBarConstraints];
+        }
+    }
+    else
+#endif
+    {
+        [NSLayoutConstraint activateConstraints:_topStatusBarConstraints];
+    }
+
     [super viewWillLayoutSubviews];
     [[NSNotificationCenter defaultCenter] postNotification:[NSNotification notificationWithName:CDVViewWillLayoutSubviewsNotification object:nil]];
 }
@@ -575,22 +608,40 @@ static UIColor *defaultBackgroundColor(void) {
     }
 }
 
+/**
+ * We use this delegate method on the web view's scrollView to detect when the safe area insets are changed
+ * by the viewport-fit value.
+ */
 - (void)scrollViewDidChangeAdjustedContentInset:(UIScrollView *)scrollView
 {
+#if !defined(TARGET_OS_VISION) || !TARGET_OS_VISION
     if (self.webView.hidden) {
-        self.statusBar.hidden = true;
+        self.statusBarBackgroundView.hidden = true;
         return;
     }
 
-    self.statusBar.hidden = (scrollView.contentInsetAdjustmentBehavior == UIScrollViewContentInsetAdjustmentNever);
+    // Detect changes on viewport-fit:
+    // viewport-fit=cover causes the contentInsetAdjustmentBehavior to be UIScrollViewContentInsetAdjustmentNever
+    //
+    // On Mac Catalyst, Cordova may manually constrain the web view below the title bar.
+    // In that case automatic scroll-view inset adjustment is disabled, so the synthetic
+    // status bar view should be hidden.
+    if (_statusBarHidden) {
+        self.statusBarBackgroundView.hidden = true;
+    } else {
+        self.statusBarBackgroundView.hidden = (scrollView.contentInsetAdjustmentBehavior == UIScrollViewContentInsetAdjustmentNever);
+    }
+#endif
 }
 
+#if !defined(TARGET_OS_VISION) || !TARGET_OS_VISION
 - (BOOL)prefersStatusBarHidden
 {
     // The CDVStatusBar plugin overrides this in a category extension, and
     // should bypass this implementation entirely
-    return self.statusBar.alpha < 0.0001f;
+    return _statusBarHidden;
 }
+#endif
 
 #pragma mark - View Setup
 
@@ -675,8 +726,9 @@ static UIColor *defaultBackgroundColor(void) {
     webViewBounds.origin = self.view.bounds.origin;
 
     UIView* view = [[UIView alloc] initWithFrame:webViewBounds];
+    view.accessibilityIdentifier = @"LaunchView";
     view.translatesAutoresizingMaskIntoConstraints = NO;
-    [view setAlpha:0];
+    view.alpha = 0;
 
     NSString* launchStoryboardName = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"UILaunchStoryboardName"];
     if (launchStoryboardName != nil) {
@@ -725,24 +777,42 @@ static UIColor *defaultBackgroundColor(void) {
     }
 }
 
-- (void)createStatusBarView
+- (void)createStatusBarBackgroundView
 {
+#if !defined(TARGET_OS_VISION) || !TARGET_OS_VISION
     // If cordova-plugin-statusbar is loaded, we'll let it handle the status
     // bar to avoid introducing conflict
     if (NSClassFromString(@"CDVStatusBar") != nil)
         return;
 
-    self.statusBar = [[UIView alloc] init];
-    self.statusBar.translatesAutoresizingMaskIntoConstraints = NO;
+    self.statusBarBackgroundView = [[UIView alloc] init];
+    self.statusBarBackgroundView.translatesAutoresizingMaskIntoConstraints = NO;
+    self.statusBarBackgroundView.accessibilityIdentifier = @"StatusBarBackground";
+    self.statusBarBackgroundView.hidden = YES;
 
-    [self.view addSubview:self.statusBar];
+    [self.view addSubview:self.statusBarBackgroundView];
 
-    [self.statusBar.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor].active = YES;
-    [self.statusBar.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor].active = YES;
-    [self.statusBar.topAnchor constraintEqualToAnchor:self.view.topAnchor].active = YES;
-    [self.statusBar.bottomAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor].active = YES;
+    _topStatusBarConstraints = @[
+        [self.statusBarBackgroundView.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
+        [self.statusBarBackgroundView.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
+        [self.statusBarBackgroundView.topAnchor constraintEqualToAnchor:self.view.topAnchor],
+        [self.statusBarBackgroundView.bottomAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor]
+    ];
 
-    self.statusBar.hidden = YES;
+    _leftStatusBarConstraints = @[
+        [self.statusBarBackgroundView.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
+        [self.statusBarBackgroundView.trailingAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.leadingAnchor],
+        [self.statusBarBackgroundView.topAnchor constraintEqualToAnchor:self.view.topAnchor],
+        [self.statusBarBackgroundView.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor]
+    ];
+
+    _rightStatusBarConstraints = @[
+        [self.statusBarBackgroundView.leadingAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.trailingAnchor],
+        [self.statusBarBackgroundView.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
+        [self.statusBarBackgroundView.topAnchor constraintEqualToAnchor:self.view.topAnchor],
+        [self.statusBarBackgroundView.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor]
+    ];
+#endif
 }
 
 - (void)loadStartPage
@@ -873,7 +943,7 @@ static UIColor *defaultBackgroundColor(void) {
     CGFloat fadeDuration = fadeSplashScreenDuration/1000;
 
     [UIView animateWithDuration:fadeDuration animations:^{
-        [self.launchView setAlpha:(visible ? 1 : 0)];
+        self.launchView.alpha = (visible ? 1 : 0);
 
         if (!visible) {
             [self.webView becomeFirstResponder];
@@ -883,8 +953,34 @@ static UIColor *defaultBackgroundColor(void) {
 
 - (void)showStatusBar:(BOOL)visible
 {
-    [self.statusBar setAlpha:(visible ? 1 : 0)];
+#if !defined(TARGET_OS_VISION) || !TARGET_OS_VISION
+    _statusBarHidden = !visible;
+
+    UIScrollView *scrollView = [self.webView performSelector:@selector(scrollView)];
+    [self scrollViewDidChangeAdjustedContentInset:scrollView];
+
     [self setNeedsStatusBarAppearanceUpdate];
+#endif
+}
+
+- (UIStatusBarStyle)preferredStatusBarStyle
+{
+    // Since iOS 18.5, the system automatically determines the status bar style based on the background color of the status bar
+    // so let the system handle it
+    if (@available(iOS 18.5, *)) {
+        return [super preferredStatusBarStyle];
+    }
+
+    CGFloat red = 0.f;
+    CGFloat green = 0.f;
+    CGFloat blue = 0.f;
+
+    if (![self.statusBarBackgroundColor getRed:&red green:&green blue:&blue alpha:nil]) {
+        return UIStatusBarStyleDefault;
+    }
+
+    CGFloat luminance = 0.299f * red + 0.587f * green + 0.114f * blue;
+    return luminance > 0.5f ? UIStatusBarStyleDarkContent : UIStatusBarStyleLightContent;
 }
 
 - (void)parseSettingsWithParser:(id <NSXMLParserDelegate>)delegate

@@ -22,21 +22,34 @@
     }
 }
 
-body {
-    -webkit-touch-callout: none;
-    -webkit-text-size-adjust: none;
-    -webkit-user-select: none;
+body{
+    -webkit-touch-callout: none;                /* prevent callout to copy image, etc when tap to hold */
+    -webkit-text-size-adjust: none;             /* prevent webkit from resizing text to fit */
+    -webkit-user-select: none;                  /* prevent copy paste, to allow, change 'none' to 'text' */
     background: var(--listcolor-scheme-background);
     font-family: system-ui, -apple-system, -apple-system-font, 'Segoe UI', 'Roboto', sans-serif;
-    height:100%;
-    width: 100%;
-    overflow: scroll;
+    height:100dvh;
+    width:100dvw;
     margin:0px;
+    overflow: hidden;
 }
 
-.centertxt {
-    font-size:50px;
+
+.exitButton {
+    font-weight:bold;
+    font: -apple-system-headline;
+    font-size:2em;
+    border-radius: 25px;
+    border: 2px solid var(--color-scheme-backgroundPushed);
 }
-.center {
-    text-align:center;
+
+.centerexit {
+    text-align: center;
 }
+.centertwo {
+    text-align: center;
+    font-weight:bold;
+    font: -apple-system-headline;
+    font-size:2em;
+}
+

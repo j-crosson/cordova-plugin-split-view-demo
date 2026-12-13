@@ -4,8 +4,8 @@ document.addEventListener('deviceready', onDeviceReady, false);
 function onDeviceReady()
 {
     navigator.splashscreen.hide();
-    cordova.plugins.SplitView.initChild();
-    cordova.plugins.SplitView.message = doSelected;
+    splitview.initChild();
+    splitview.message = doSelected;
 }
 
 function doSelected(item)

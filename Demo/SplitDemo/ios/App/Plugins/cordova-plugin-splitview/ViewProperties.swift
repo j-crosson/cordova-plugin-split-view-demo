@@ -7,6 +7,8 @@
 import Foundation
 struct ViewProps {
     var viewProps =  ViewProperties()
+    var navBarProps = NavBarProps() // regular view, one tabBar
+    var tabNavBarProps: [NavBarProps] = [] // tab view, multiple tabs, each has its own tabBar
     var lastError: String = "no error"
     mutating func decodeProperties(json: String) -> Bool {
         guard let jsonData = json.data(using: .utf8) else {
@@ -15,6 +17,11 @@ struct ViewProps {
         }
         do {
             viewProps = try JSONDecoder().decode(ViewProperties.self, from: jsonData)
+            if  viewProps.tabBarItems != nil {
+
+            } else {
+                navBarProps.setNavBarProperties(viewProps: viewProps)
+            }
             return true
         } catch {
             lastError = "decode failed"
@@ -33,7 +40,7 @@ struct ViewProps {
     }
 
     var backgroundColor: UIColor? {
-        //backgroundColor overrides light/dark
+        // backgroundColor overrides light/dark
         if let back = setColor(viewProps.backgroundColor) {
             return back
         }
@@ -46,33 +53,6 @@ struct ViewProps {
         }
         return nil
     }
-
-    func setNavBarAppearance(_ navController: UINavigationController,
-                             appearance: ViewProperties.NavBarAppearance?) -> Bool {
-        var navBarPrefersLargeTitles = false
-        navBarPrefersLargeTitles =? appearance?.prefersLargeTitles
-        if #available(iOS 14.0, *) {
-            if appearance?.background == "transparent" {
-                let appearance = UINavigationBarAppearance()
-                appearance.configureWithTransparentBackground()
-                navController.navigationBar.scrollEdgeAppearance = appearance
-                navController.navigationBar.standardAppearance = appearance
-            }
-            if appearance?.background == "opaque" {
-                let appearance = UINavigationBarAppearance()
-                appearance.configureWithOpaqueBackground()
-                navController.navigationBar.scrollEdgeAppearance = appearance
-                navController.navigationBar.standardAppearance = appearance
-            }
-            if appearance?.background == "default" {
-                let appearance = UINavigationBarAppearance()
-                appearance.configureWithDefaultBackground()
-                navController.navigationBar.scrollEdgeAppearance = appearance
-                navController.navigationBar.standardAppearance = appearance
-            }
-        }
-        return navBarPrefersLargeTitles
-    }
 }
 
 struct ViewProperties: Codable {
@@ -81,14 +61,24 @@ struct ViewProperties: Codable {
         var tabBarAppearance: TabBarAppearance?
     }
 
+    // deprecated
     struct NavBar: Codable {
         var appearance: NavBarAppearance?
         var title: String?
     }
 
     struct NavBarAppearance: Codable {
-        var prefersLargeTitles: Bool?
+        var prefersLargeTitles: Bool? // deprecated. only here for compatibility with older versions
         var background: String?
+    }
+
+    struct NavBarProperties: Codable {
+        var barMinimization: String?
+        var topEdgeEffectHidden: Bool?
+        var topEdgeEffectStyle: String?
+        var appearance: NavBarAppearance?
+        var prefersLargeTitles: Bool?
+        var title: String?
     }
 
     struct TabBarAppearance: Codable {
@@ -127,7 +117,8 @@ struct ViewProperties: Codable {
 
     struct  TabBarItem: Codable {
         var hideNavBar: Bool?
-        var navBar: NavBar?
+        var navBar: NavBar? // deprecated. only here for compatibility with older versions
+        var navBarProperties: NavBarProperties?
         var title: String?
         var image: Image?
         var systemItem: String?
@@ -203,8 +194,9 @@ struct ViewProperties: Codable {
     var barButtonLeft: BarButtonItem?
 
     var navBarAppearance: NavBarAppearance?
-    var tintColor: [CGFloat]?  //will move into NavBarAppearance
-    var barTintColor: [CGFloat]? //will move into NavBarAppearance
+    var navBarProperties: NavBarProperties?
+    var tintColor: [CGFloat]?  // will move into NavBarAppearance
+    var barTintColor: [CGFloat]? // will move into NavBarAppearance
 
     var tabBarItems: [TabBarItem]?
     var tabBar: TabBar?
@@ -227,7 +219,8 @@ struct ViewProperties: Codable {
 }
 
 //
-// Only used for Classic View and will be phased out after iOS 14 becomes minimum supported version
+// Only used for Classic View and will be phased out after iOS 14+ splitview
+// becomes minimum supported version
 //
 // Default Settings
 //
@@ -249,7 +242,7 @@ struct InitialProperties {
     var displayModeButtonItem: Bool = true
     var leftButtonTitle: String?
     var rightButtonTitle: String?
-    var fullscreen: Bool = false            //meaningless for embedded case
+    var fullscreen: Bool = false            // meaningless for embedded case
     var masterBackgroundColor: UIColor?
     var detailBackgroundColor: UIColor?
 

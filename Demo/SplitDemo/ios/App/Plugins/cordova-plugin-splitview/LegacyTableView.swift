@@ -9,11 +9,13 @@ import Foundation
 //
 // master view controller for table option
 //
+// deprecated.
+
 @objc class SpViewControllerTable: UITableViewController, UISplitViewControllerDelegate {
     var tableItems: [String]
     var tableImages: [String]
 
-    weak var delegate: itemSelectionDelegate?
+    weak var delegate: ItemSelectionDelegate?
 
     init(itemArray: [String], imageArray: [String] ) {
         tableItems = itemArray

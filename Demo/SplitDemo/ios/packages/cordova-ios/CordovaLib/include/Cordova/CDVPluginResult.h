@@ -1,21 +1,21 @@
 /*
- Licensed to the Apache Software Foundation (ASF) under one
- or more contributor license agreements.  See the NOTICE file
- distributed with this work for additional information
- regarding copyright ownership.  The ASF licenses this file
- to you under the Apache License, Version 2.0 (the
- "License"); you may not use this file except in compliance
- with the License.  You may obtain a copy of the License at
+    Licensed to the Apache Software Foundation (ASF) under one
+    or more contributor license agreements.  See the NOTICE file
+    distributed with this work for additional information
+    regarding copyright ownership.  The ASF licenses this file
+    to you under the Apache License, Version 2.0 (the
+    "License"); you may not use this file except in compliance
+    with the License.  You may obtain a copy of the License at
 
- http://www.apache.org/licenses/LICENSE-2.0
+        http://www.apache.org/licenses/LICENSE-2.0
 
- Unless required by applicable law or agreed to in writing,
- software distributed under the License is distributed on an
- "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
- KIND, either express or implied.  See the License for the
- specific language governing permissions and limitations
- under the License.
- */
+    Unless required by applicable law or agreed to in writing,
+    software distributed under the License is distributed on an
+    "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+    KIND, either express or implied.  See the License for the
+    specific language governing permissions and limitations
+    under the License.
+*/
 
 #import <Foundation/Foundation.h>
 #import <Cordova/CDVAvailability.h>
@@ -90,7 +90,68 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong, readonly) NSNumber *status;
 @property (nonatomic, nullable, strong, readonly) id message;
+/**
+ Controls the lifetime of the JavaScript-side callback registered for this command.
+
+ When a plugin result is sent, this flag is forwarded through the WebKit message bridge to the
+ JavaScript bridge (`exec.js`), which passes it to `cordova.callbackFromNative()` in `cordova-js`.
+ There, the callback entry is removed from `cordova.callbacks` unless this flag is `YES`.
+
+ The native side itself holds no callback registry — lifecycle management is entirely in JavaScript.
+
+ - Set to `@YES` (or call `setKeepCallbackAsBool:YES`) for every intermediate result when a command
+   will produce multiple responses (e.g. event streams, progress updates, watchers).
+ - Set to `@NO` (or omit — the default is `@NO`) on the final result to release the callback.
+
+ Leaking callbacks (always sending `YES` without a terminating `NO`) will cause the entries
+ in `cordova.callbacks` to accumulate and the associated JavaScript closures to be retained
+ indefinitely.
+
+ As a special case, sending a result with status ``CDVCommandStatus_NO_RESULT`` and `keepCallback` set to `@NO`
+ removes the callback from the JavaScript registry without invoking the success or failure handler.
+
+ Example (event-stream plugin):
+
+ @code
+ // Intermediate result — keep callback alive for subsequent events
+ CDVPluginResult* event = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK
+                                        messageAsDictionary:@{ @"type": @"loadstart", @"url": urlString }];
+ [event setKeepCallbackAsBool:YES];
+ [self.commandDelegate sendPluginResult:event callbackId:command.callbackId];
+
+ // Final result — release the callback
+ CDVPluginResult* done = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK
+                                        messageAsDictionary:@{ @"type": @"exit" }];
+ [done setKeepCallbackAsBool:NO];
+ [self.commandDelegate sendPluginResult:done callbackId:command.callbackId];
+ @endcode
+
+ @Metadata {
+    @Available(Cordova, introduced: "1.0.0")
+ }
+ */
 @property (nonatomic, strong) NSNumber *keepCallback;
+/**
+ Deprecated helper previously used to retain an auxiliary object for the lifetime
+ of this plugin result.
+
+ A common legacy usage was retaining an `NSData` object when constructing a
+ `NSString` with `initWithBytesNoCopy:...`, where the string depended on the
+ original byte buffer remaining valid.
+
+ Prefer APIs that do not require external lifetime management (for example,
+ `[[NSString alloc] initWithData:encoding:]` or a message constructor that
+ accepts `NSData` directly, such as
+ ``resultWithStatus:messageAsArrayBuffer:``).
+
+ If you still need to retain additional state, hold it in your plugin instance
+ until after `sendPluginResult:callbackId:` returns rather than attaching it to
+ ``CDVPluginResult``.
+
+ @Metadata {
+     @Available(Cordova, introduced: "4.5.0", deprecated: "8.0.0")
+ }
+ */
 @property (nonatomic, strong) id associatedObject CDV_DEPRECATED(8.0.0, "");
 
 - (instancetype)init;
@@ -110,6 +171,17 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)setVerbose:(BOOL)verbose CDV_DEPRECATED(8.0.0, "");
 + (BOOL)isVerbose CDV_DEPRECATED(8.0.0, "");
 
+/**
+ Convenience setter for ``keepCallback`` using a primitive `BOOL` value.
+
+ Equivalent to setting `keepCallback` to `@YES` or `@NO` directly.
+
+ @param bKeepCallback `YES` to retain the JS callback for subsequent results; `NO` to release it after delivery.
+
+ @Metadata {
+    @Available(Cordova, introduced: "1.0.0")
+ }
+ */
 - (void)setKeepCallbackAsBool:(BOOL)bKeepCallback;
 
 - (NSString*)argumentsAsJSON;

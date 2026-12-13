@@ -1,9 +1,11 @@
-
+//
+// pre iOS 14 Split View.  Not for new code
+//
 document.addEventListener('deviceready', onDeviceReady, false);
 
 function onDeviceReady() {
     navigator.splashscreen.hide();
-    cordova.plugins.SplitView.message = recievedMessage;
+    splitview.message = recievedMessage;
 }
 
 function selectItem(item)
@@ -15,7 +17,7 @@ function selectItem(item)
       else
           document.getElementById(i).setAttribute("class","itemButtonChild");
   }
-  cordova.plugins.SplitView.primaryItemSelected(item.toString());
+  splitview.primaryItemSelected(item.toString());
 }
 
 function recievedMessage(item)

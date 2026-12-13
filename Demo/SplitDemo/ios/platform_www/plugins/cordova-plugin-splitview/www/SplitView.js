@@ -1,4 +1,4 @@
-cordova.define("cordova-plugin-splitview.SplitView", function(require, exports, module) {
+cordova.define("cordova-plugin-splitview.splitview", function(require, exports, module) {
 
 var exec = require('cordova/exec');
 
